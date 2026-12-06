@@ -48,17 +48,23 @@ func _physics_process(delta):
 			if jump_time <= JUMP_HOLD_TIME:
 				if Input.is_action_pressed("jump"):
 					velocity.y = -JUMP_SPEED
+		else:
+			velocity.y = min(MAX_FALL_SPEED, velocity.y + GRAVITY * delta)
 
 	if is_on_ceiling():
 		has_hit_ceiling = true
 	var direction = Input.get_axis("ui_left", "ui_right")
-	if direction:
-		#At the moment, you stay at max speed when changing directions
-		move_speed = min(MOVE_SPEED, move_speed + MOVE_ACCELERATION * delta)
-		velocity.x = direction * move_speed
-	else:
-		move_speed = max(0, move_speed - MOVE_ACCELERATION * delta)
-		velocity.x = move_toward(velocity.x, 0, move_speed)
+
+	#if direction:
+		##At the moment, you stay at max speed when changing directions
+		#move_speed = min(MOVE_SPEED, move_speed + MOVE_ACCELERATION * delta)
+		#velocity.x = direction * move_speed
+	#else:
+		#move_speed = max(0, move_speed - MOVE_ACCELERATION * delta)
+		#velocity.x = move_toward(velocity.x, 0, move_speed) #I think acceleration isnt function there
+	#
+	
+	velocity.x = move_toward(velocity.x, direction*MOVE_SPEED, MOVE_ACCELERATION*delta)
 	
 	move_and_slide()
 	
