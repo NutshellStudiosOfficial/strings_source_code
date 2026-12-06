@@ -18,6 +18,8 @@ var jump_time := 0.0
 const MAX_FALL_SPEED := 288
 var has_hit_ceiling := true
 
+const TIME_UNTIL_STRINGS_REATTACH := 5.0
+var time_until_strings_reattach := TIME_UNTIL_STRINGS_REATTACH
 var unstringed := false
 
 var dead := false
@@ -58,7 +60,12 @@ func _physics_process(delta):
 	if is_on_ceiling():
 		has_hit_ceiling = true
 	var direction = Input.get_axis("ui_left", "ui_right")
-
+	
+	if time_until_strings_reattach > 0.0 and unstringed:
+		time_until_strings_reattach -= delta
+		if time_until_strings_reattach <= 0.0:
+			unstringed = false
+			print("strings reattached")
 	#if direction:
 		##At the moment, you stay at max speed when changing directions
 		#move_speed = min(MOVE_SPEED, move_speed + MOVE_ACCELERATION * delta)
@@ -74,6 +81,10 @@ func _physics_process(delta):
 	
 	# handle collisions 
 
+func cut_strings():
+	unstringed = true
+	time_until_strings_reattach = TIME_UNTIL_STRINGS_REATTACH
+	print("strings cut")
 
 func _on_inner_hitbox_body_entered(_body):
 	if not dead:
