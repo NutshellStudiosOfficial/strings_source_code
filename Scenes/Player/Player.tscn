@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://wndt0togm5xn"]
+[gd_scene load_steps=6 format=3 uid="uid://wndt0togm5xn"]
 
 [ext_resource type="Script" uid="uid://ddkoijtl43dgg" path="res://Scenes/Player/player.gd" id="1_ft8w5"]
 [ext_resource type="Script" uid="uid://jyosu4438bfx" path="res://Scenes/Player/camera_rig.gd" id="2_cam"]
@@ -6,6 +6,9 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ft8w5"]
 size = Vector2(44, 81)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h54ih"]
+size = Vector2(30, 66)
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_ft8w5")
@@ -21,3 +24,13 @@ script = ExtResource("2_cam")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_ft8w5")
+
+[node name="InnerHitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InnerHitbox"]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_h54ih")
+
+[connection signal="body_entered" from="InnerHitbox" to="." method="_on_inner_hitbox_body_entered"]

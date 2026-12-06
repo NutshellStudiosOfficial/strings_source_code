@@ -20,6 +20,8 @@ var has_hit_ceiling := true
 
 var unstringed := false
 
+var dead := false
+
 func _ready():
 	# so the player quickly falls to the ground if they spawned above it
 	velocity.y = 1000
@@ -71,3 +73,12 @@ func _physics_process(delta):
 	move_and_slide()
 	
 	# handle collisions 
+
+
+func _on_inner_hitbox_body_entered(_body):
+	if not dead:
+		dead = true
+		call_deferred("_restart_stage")
+
+func _restart_stage():
+	Global.reload()
