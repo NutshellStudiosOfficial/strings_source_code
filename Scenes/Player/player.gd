@@ -24,6 +24,8 @@ var unstringed := false
 
 var dead := false
 
+@onready var camera = $Camera2D
+
 func _ready():
 	# so the player quickly falls to the ground if they spawned above it
 	velocity.y = 1000

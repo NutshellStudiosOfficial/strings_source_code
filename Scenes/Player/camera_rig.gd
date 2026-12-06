@@ -56,3 +56,9 @@ func _physics_process(delta: float) -> void:
 
 func shake(amount: float) -> void:
 	_shake = maxf(_shake, amount)
+
+func set_bounds(bounds: Rect2i):
+	limit_top = bounds.position.y
+	limit_left = bounds.position.x 
+	limit_bottom = bounds.end.y
+	limit_right = bounds.end.x

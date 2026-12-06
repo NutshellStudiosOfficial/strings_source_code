@@ -31,3 +31,6 @@ func reload():
 	while get_tree().current_scene == null:
 		await get_tree().process_frame
 	_load()
+
+func set_camera_bounds(bounds: Rect2i):
+	player.camera.set_bounds(bounds)

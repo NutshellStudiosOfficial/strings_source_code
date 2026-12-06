@@ -19,6 +19,7 @@ texture = ExtResource("2_h54ih")
 hframes = 6
 
 [node name="Camera2D" type="Camera2D" parent="."]
+limit_smoothed = true
 script = ExtResource("2_cam")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
