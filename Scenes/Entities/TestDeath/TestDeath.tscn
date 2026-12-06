@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://d0pynrjc0u0gw"]
+
+[ext_resource type="Script" uid="uid://dghyc2hipvauq" path="res://Scenes/Entities/TestDeath/test_death.gd" id="1_5vbi2"]
+[ext_resource type="Texture2D" uid="uid://bswimw43yxy2c" path="res://Scenes/Entities/TestDeath/TestDeath.png" id="1_50x74"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_50x74"]
+size = Vector2(32, 32)
+
+[node name="TestDeath" type="Area2D"]
+monitorable = false
+script = ExtResource("1_5vbi2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_50x74")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_50x74")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

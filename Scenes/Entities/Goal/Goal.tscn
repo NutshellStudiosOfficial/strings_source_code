@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://dg2x6gl7gp8fr"]
+
+[ext_resource type="Texture2D" uid="uid://gefnwg57ir0e" path="res://Scenes/Entities/Goal/Goal.png" id="1_d2x3d"]
+[ext_resource type="Script" uid="uid://ms20of0o7qw8" path="res://Scenes/Entities/Goal/Goal.gd" id="1_eg34o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d2x3d"]
+size = Vector2(32, 32)
+
+[node name="Goal" type="Area2D"]
+monitorable = false
+script = ExtResource("1_eg34o")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_d2x3d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_d2x3d")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
