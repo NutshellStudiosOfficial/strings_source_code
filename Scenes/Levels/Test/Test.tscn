@@ -1,27 +1,34 @@
-[gd_scene format=4 uid="uid://dvuypan53ym4a"]
+[gd_scene load_steps=6 format=4 uid="uid://dvuypan53ym4a"]
 
 [ext_resource type="TileSet" uid="uid://jr6c5xfohqq2" path="res://Scenes/Levels/Test/Test.tres" id="1_6rbyg"]
+[ext_resource type="Texture2D" uid="uid://71ky1jllndo5" path="res://assets/bg/bg_phase_1.png" id="1_cq3rf"]
 [ext_resource type="PackedScene" uid="uid://b4mt2751wdxnq" path="res://Scenes/Levels/PlayerSpawn.tscn" id="2_ux546"]
 [ext_resource type="PackedScene" uid="uid://dg2x6gl7gp8fr" path="res://Scenes/Entities/Goal/Goal.tscn" id="3_6rbyg"]
 [ext_resource type="PackedScene" uid="uid://d0pynrjc0u0gw" path="res://Scenes/Entities/TestDeath/TestDeath.tscn" id="4_nudtw"]
 
-[node name="Test" type="Node2D" unique_id=646450237]
+[node name="Test" type="Node2D"]
 
-[node name="Terrain" type="TileMapLayer" parent="." unique_id=549375894]
-tile_map_data = PackedByteArray("AAD4/wAAAAAAAAAAAAD5/wAAAAAAAAAAAAD6/wAAAAAAAAAAAAD7/wAAAAAAAAAAAAD8/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAPn/AAAAAAAAAAAIAPj/AAAAAAAAAAAHAPj/AAAAAAAAAAAGAPj/AAAAAAAAAAAFAPj/AAAAAAAAAAAEAPj/AAAAAAAAAAADAPj/AAAAAAAAAAACAPj/AAAAAAAAAAABAPj/AAAAAAAAAAAAAPj/AAAAAAAAAAD///j/AAAAAAAAAAD+//j/AAAAAAAAAAD9//j/AAAAAAAAAAD8//j/AAAAAAAAAAD7//j/AAAAAAAAAAD6//j/AAAAAAAAAAD5//j/AAAAAAAAAAD4//j/AAAAAAAAAAD4//n/AAAAAAAAAAD4//r/AAAAAAAAAAD4//v/AAAAAAAAAAD4//z/AAAAAAAAAAD4//3/AAAAAAAAAAD4//7/AAAAAAAAAAD4////AAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAP3/AAAAAAAAAAAIAPz/AAAAAAAAAAAIAPv/AAAAAAAAAAAIAPr/AAAAAAAAAAAJAP3/AAAAAAAAAAAKAP3/AAAAAAAAAAALAP3/AAAAAAAAAAAMAP3/AAAAAAAAAAANAP3/AAAAAAAAAAANAP7/AAAAAAAAAAANAP//AAAAAAAAAAAMAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAANAAAAAAAAAAAAAAA=")
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(167, -328)
+scale = Vector2(2, 2)
+texture = ExtResource("1_cq3rf")
+
+[node name="Terrain" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAD4/wAAAQAEAAIAAAD5/wAAAQAAAAAAAAD6/wAAAQABAAAAAAD7/wAAAQABAAAAAAD8/wAAAQABAAAAAAD9/wAAAQABAAAAAAD+/wAAAQABAAAAAAAAAAAAAQABAAAAAAABAAAAAQABAAAAAAACAAAAAQABAAAAAAADAAAAAQABAAAAAAAEAAAAAQABAAAAAAAIAPn/AQAEAAIAAAAIAPj/AQAEAAIAAAAHAPj/AQAEAAIAAAAGAPj/AQAEAAIAAAAFAPj/AQAEAAIAAAAEAPj/AQAEAAIAAAADAPj/AQAEAAIAAAACAPj/AQAEAAIAAAABAPj/AQAEAAIAAAAAAPj/AQAEAAIAAAD///j/AQAEAAIAAAD+//j/AQAEAAIAAAD9//j/AQAEAAIAAAD8//j/AQAEAAIAAAD7//j/AQAEAAIAAAD6//j/AQAEAAIAAAD5//j/AQAEAAIAAAD4//j/AQAEAAIAAAD4//n/AQAEAAIAAAD4//r/AQAEAAIAAAD4//v/AQAEAAIAAAD4//z/AQAEAAIAAAD4//3/AQAEAAIAAAD4//7/AQAEAAIAAAD4////AQAEAAIAAAAFAAAAAQABAAAAAAAGAAAAAQABAAAAAAAHAAAAAQABAAAAAAAIAAAAAQABAAAAAAAIAPz/AQAEAAIAAAAIAPv/AQAEAAIAAAAIAPr/AQAEAAIAAAAJAPz/AQAEAAIAAAAKAPz/AQAEAAIAAAALAPz/AQAEAAIAAAAMAPz/AQAEAAIAAAANAPz/AQAEAAIAAAAOAPz/AQAEAAIAAAAOAP3/AQAEAAIAAAAOAP7/AQAEAAIAAAAOAP//AQAEAAIAAAAOAAAAAQAEAAIAAAANAAAAAQACAAAAAAAMAAAAAQABAAAAAAALAAAAAQABAAAAAAAKAAAAAQABAAAAAAAJAAAAAQABAAAAAAD//wAAAQABAAAAAAA=")
 tile_set = ExtResource("1_6rbyg")
 
-[node name="PlayerSpawn" parent="." unique_id=2044507629 instance=ExtResource("2_ux546")]
+[node name="PlayerSpawn" parent="." instance=ExtResource("2_ux546")]
+position = Vector2(-3, -115)
 
-[node name="Goal" parent="." unique_id=2041682439 instance=ExtResource("3_6rbyg")]
+[node name="Goal" parent="." instance=ExtResource("3_6rbyg")]
 position = Vector2(370, -26)
 next_level = "uid://b6ovgmfjbqcub"
 
-[node name="TestDeath" parent="." unique_id=2065114056 instance=ExtResource("4_nudtw")]
+[node name="TestDeath" parent="." instance=ExtResource("4_nudtw")]
 position = Vector2(-196, -72)
 
-[node name="TestDeath2" parent="." unique_id=1319689621 instance=ExtResource("4_nudtw")]
+[node name="TestDeath2" parent="." instance=ExtResource("4_nudtw")]
 position = Vector2(-197, -130)
 
-[node name="TestDeath3" parent="." unique_id=1753875351 instance=ExtResource("4_nudtw")]
+[node name="TestDeath3" parent="." instance=ExtResource("4_nudtw")]
 position = Vector2(-194, -191)

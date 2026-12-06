@@ -8,7 +8,7 @@ func _ready():
 		
 
 func _load():
-	if get_tree().current_scene is Node2D:
+	if get_tree().current_scene and get_tree().current_scene.get_class() == "Node2D":
 		player = PlayerScene.instantiate()
 		get_tree().current_scene.add_child(player)
 		var spawn = get_tree().get_first_node_in_group("player_spawn") as Marker2D
@@ -25,6 +25,8 @@ func change_scene(path: String):
 
 
 func reload():
+	if get_tree().current_scene == null:
+		return
 	get_tree().reload_current_scene()
 	while get_tree().current_scene == null:
 		await get_tree().process_frame
