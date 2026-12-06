@@ -25,6 +25,8 @@ func change_scene(path: String):
 
 
 func reload():
+	if get_tree().current_scene == null:
+		return
 	get_tree().reload_current_scene()
 	while get_tree().current_scene == null:
 		await get_tree().process_frame

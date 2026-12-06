@@ -50,6 +50,8 @@ func _physics_process(delta):
 			if jump_time <= JUMP_HOLD_TIME:
 				if Input.is_action_pressed("jump"):
 					velocity.y = -JUMP_SPEED
+				else:
+					jump_time = JUMP_HOLD_TIME + 1
 
 	if is_on_ceiling():
 		has_hit_ceiling = true
