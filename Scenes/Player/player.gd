@@ -43,13 +43,13 @@ func _physics_process(delta):
 		air_time += delta
 		if has_hit_ceiling or unstringed: 
 			velocity.y = min(MAX_FALL_SPEED, velocity.y + GRAVITY * delta)
+		elif not is_jumping:
+			velocity.y = min(MAX_FALL_SPEED, velocity.y + GRAVITY * delta)
 		if is_jumping:
 			jump_time += delta
 			if jump_time <= JUMP_HOLD_TIME:
 				if Input.is_action_pressed("jump"):
 					velocity.y = -JUMP_SPEED
-		else:
-			velocity.y = min(MAX_FALL_SPEED, velocity.y + GRAVITY * delta)
 
 	if is_on_ceiling():
 		has_hit_ceiling = true
@@ -64,7 +64,7 @@ func _physics_process(delta):
 		#velocity.x = move_toward(velocity.x, 0, move_speed) #I think acceleration isnt function there
 	#
 	
-	velocity.x = move_toward(velocity.x, direction*MOVE_SPEED, MOVE_ACCELERATION*delta)
+	velocity.x = move_toward(velocity.x, direction * MOVE_SPEED, MOVE_ACCELERATION * delta)
 	
 	move_and_slide()
 	
