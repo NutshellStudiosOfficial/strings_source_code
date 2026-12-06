@@ -2,10 +2,12 @@ extends CharacterBody2D
 
 class_name Player
 
+# RUNNING LEFT/RIGHT
 const MOVE_SPEED := 144 # Walking/running
 const MOVE_ACCELERATION := 1440 # Should take only a fraction of a second to hit max speed
 var move_speed := 0.0
 
+# JUMPING AND FALLING
 const JUMP_SPEED := 500
 const GRAVITY := 2880
 const COYOTE_TIME := 0.1 # How long after falling off a ledge can you still jump? 
@@ -13,12 +15,10 @@ var is_jumping := false
 var air_time := 0.0
 const JUMP_HOLD_TIME := 0.2 # After initiating a jump, holding the jump button will influence the jump for this long. 
 var jump_time := 0.0
-
 const MAX_FALL_SPEED := 288
+var has_hit_ceiling := true
 
 var unstringed := false
-
-var has_hit_ceiling := true
 
 func _ready():
 	# so the player quickly falls to the ground if they spawned above it
