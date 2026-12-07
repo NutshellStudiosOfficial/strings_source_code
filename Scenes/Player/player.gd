@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 class_name Player
 
+
+const DeathPiece = preload("res://Scenes/Player/PlayerDeathPiece.tscn")
 # RUNNING LEFT/RIGHT
 const MOVE_SPEED := 144 # Walking/running
 const MOVE_ACCELERATION := 1440 # Should take only a fraction of a second to hit max speed
@@ -23,8 +25,10 @@ var time_until_strings_reattach := TIME_UNTIL_STRINGS_REATTACH
 var unstringed := false
 
 var dead := false
+var death_timer := 1.2
 
 @onready var camera = $Camera2D
+@onready var sprite = $Sprite2D
 
 func _ready():
 	# so the player quickly falls to the ground if they spawned above it
@@ -39,6 +43,11 @@ func _unhandled_input(event):
 		print("unstringed is ", unstringed)
 	
 func _physics_process(delta):
+	if dead:
+		death_timer -= delta
+		if death_timer <= 0.0:
+			Global.reload()
+		return
 	if is_on_floor() and velocity.y >= 0.0:
 		is_jumping = false
 		has_hit_ceiling = false
@@ -90,8 +99,19 @@ func cut_strings():
 
 func _on_inner_hitbox_body_entered(_body):
 	if not dead:
-		dead = true
-		call_deferred("_restart_stage")
+		call_deferred("_on_death")
 
-func _restart_stage():
-	Global.reload()
+
+
+func _on_death():
+	dead = true
+	collision_layer = 0
+	collision_mask = 0
+	sprite.visible = false
+	for i in range(7):
+		var piece := DeathPiece.instantiate()
+		piece.global_position = global_position + Vector2(randf_range(-4, 4), randf_range(-4, 4))
+		get_parent().add_child(piece)
+		piece.apply_central_impulse(Vector2.UP.rotated(randf_range(-0.6, 0.6)) * randf_range(250.0, 400.0))
+		piece.angular_velocity = randf_range(-12.0, 12.0)
+		piece.sprite.frame = i
