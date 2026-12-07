@@ -29,6 +29,7 @@ const ANIM_IDLE := "idle"
 const ANIM_MOVE := "move"
 const ANIM_JUMP := "jump"
 const ANIM_FALL := "fall"
+const ANIM_RISING := "rising"
 const MOVE_ANIM_THRESHOLD := 8.0 # Below this speed the player reads as standing still
 
 var current_animation := ""
@@ -97,7 +98,10 @@ func _update_animation() -> void:
 	
 	var next_animation := ANIM_IDLE
 	if not is_on_floor():
-		next_animation = ANIM_JUMP if velocity.y < 0.0 else ANIM_FALL
+		if unstringed:
+			next_animation = ANIM_JUMP if velocity.y < 0.0 else ANIM_FALL
+		else:
+			next_animation = ANIM_RISING
 	elif absf(velocity.x) > MOVE_ANIM_THRESHOLD:
 		next_animation = ANIM_MOVE
 	

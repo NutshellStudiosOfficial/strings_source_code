@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://wndt0togm5xn"]
+[gd_scene load_steps=13 format=3 uid="uid://wndt0togm5xn"]
 
 [ext_resource type="Script" uid="uid://ddkoijtl43dgg" path="res://Scenes/Player/player.gd" id="1_ft8w5"]
 [ext_resource type="Script" uid="uid://jyosu4438bfx" path="res://Scenes/Player/camera_rig.gd" id="2_cam"]
@@ -84,13 +84,31 @@ tracks/0/keys = {
 "values": [1]
 }
 
+[sub_resource type="Animation" id="Animation_ude3g"]
+resource_name = "rising"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_player"]
 _data = {
 &"RESET": SubResource("Animation_h54ih"),
 &"fall": SubResource("Animation_fall"),
 &"idle": SubResource("Animation_idle"),
 &"jump": SubResource("Animation_jump"),
-&"move": SubResource("Animation_move")
+&"move": SubResource("Animation_move"),
+&"rising": SubResource("Animation_ude3g")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ft8w5"]
