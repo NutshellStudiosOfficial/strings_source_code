@@ -6,14 +6,17 @@ var player : Player
 func _ready():
 	_load()
 		
-
 func _load():
-	if get_tree().current_scene and get_tree().current_scene.get_class() == "Node2D":
-		player = PlayerScene.instantiate()
-		get_tree().current_scene.add_child(player)
-		var spawn = get_tree().get_first_node_in_group("player_spawn") as Marker2D
-		if spawn:
-			player.global_position = spawn.global_position
+	var scene := get_tree().current_scene
+	if scene == null or scene is not Node2D:
+		return
+	var spawn := get_tree().get_first_node_in_group("player_spawn") as Marker2D
+	if spawn == null:
+		player = null
+		return
+	player = PlayerScene.instantiate()
+	scene.add_child(player)
+	player.global_position = spawn.global_position
 
 func change_scene(path: String):
 	var err := get_tree().change_scene_to_file(path)
