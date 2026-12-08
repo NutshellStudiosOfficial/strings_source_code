@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://cgbdwnxbc7a8p"]
+[gd_scene format=3 uid="uid://cgbdwnxbc7a8p"]
 
 [ext_resource type="Script" uid="uid://c3dwc2yo6i6y" path="res://Scenes/Levels/camera_bounds.gd" id="1_cor1n"]
 
