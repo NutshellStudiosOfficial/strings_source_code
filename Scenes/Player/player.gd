@@ -96,6 +96,14 @@ func _physics_process(delta):
 	
 	move_and_slide()
 	
+	for i in range(get_slide_collision_count()):
+		var collision := get_slide_collision(i)
+		var collider := collision.get_collider()
+		
+		if collider is StaticBody2D and collider.has_method("trigger"): # Switch block
+			if collision.get_normal().is_equal_approx(Vector2.DOWN):
+				collider.trigger()
+	
 	_update_animation()
 	
 	# handle collisions 

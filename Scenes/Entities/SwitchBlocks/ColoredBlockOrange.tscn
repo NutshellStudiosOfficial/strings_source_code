@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://cvgbumck0dw3e"]
+
+[ext_resource type="PackedScene" uid="uid://c0cv8yjg18qbl" path="res://Scenes/Entities/SwitchBlocks/ColoredBlockBlue.tscn" id="1_r5o41"]
+
+[node name="ColoredBlockOrange" instance=ExtResource("1_r5o41")]
+color = 1
+
+[node name="Sprite2D" parent="." index="0"]
+frame = 2
