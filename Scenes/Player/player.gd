@@ -125,10 +125,11 @@ func _update_animation() -> void:
 		current_animation = next_animation
 		animation_player.play(next_animation)
 
-func cut_strings():
+func cut_strings() -> float:
 	unstringed = true
 	time_until_strings_reattach = TIME_UNTIL_STRINGS_REATTACH
 	print("strings cut")
+	return TIME_UNTIL_STRINGS_REATTACH
 
 func _on_inner_hitbox_body_entered(_body):
 	if not dead:
