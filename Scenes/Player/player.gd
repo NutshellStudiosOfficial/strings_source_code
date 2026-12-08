@@ -96,6 +96,14 @@ func _physics_process(delta):
 	
 	move_and_slide()
 	
+	for i in range(get_slide_collision_count()):
+		var collision := get_slide_collision(i)
+		var collider := collision.get_collider()
+		
+		if collider is StaticBody2D and collider.has_method("trigger"): # Switch block
+			if collision.get_normal().is_equal_approx(Vector2.DOWN):
+				collider.trigger()
+	
 	_update_animation()
 	
 	# handle collisions 
@@ -117,10 +125,11 @@ func _update_animation() -> void:
 		current_animation = next_animation
 		animation_player.play(next_animation)
 
-func cut_strings():
+func cut_strings() -> float:
 	unstringed = true
 	time_until_strings_reattach = TIME_UNTIL_STRINGS_REATTACH
 	print("strings cut")
+	return TIME_UNTIL_STRINGS_REATTACH
 
 func _on_inner_hitbox_body_entered(_body):
 	if not dead:
