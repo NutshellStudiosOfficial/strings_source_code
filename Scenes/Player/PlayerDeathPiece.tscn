@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://df03g5v3ta2j5"]
 
-[ext_resource type="Script" uid="uid://bcvyyy7e0thvm" path="res://Scenes/Player/player_death_piece.gd" id="1_1ipff"]
+[ext_resource type="Script" path="res://Scenes/Player/player_death_piece.gd" id="1_1ipff"]
 [ext_resource type="Texture2D" uid="uid://c1uv0cgkekamw" path="res://assets/sprites/player/player_phase_1_death.png" id="1_ua466"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1ipff"]

@@ -1,8 +1,8 @@
-[gd_scene load_steps=13 format=3 uid="uid://wndt0togm5xn"]
+[gd_scene load_steps=15 format=3 uid="uid://wndt0togm5xn"]
 
 [ext_resource type="Script" uid="uid://ddkoijtl43dgg" path="res://Scenes/Player/player.gd" id="1_ft8w5"]
 [ext_resource type="Script" uid="uid://jyosu4438bfx" path="res://Scenes/Player/camera_rig.gd" id="2_cam"]
-[ext_resource type="Texture2D" uid="uid://c2bnto3vlfvqt" path="res://assets/sprites/player/player_phase_2_default.png" id="2_h54ih"]
+[ext_resource type="Texture2D" uid="uid://ymdg1i1n4yv0" path="res://assets/sprites/player/player_phase_1_default.png" id="2_h54ih"]
 
 [sub_resource type="Animation" id="Animation_h54ih"]
 length = 0.001
@@ -111,8 +111,14 @@ _data = {
 &"rising": SubResource("Animation_ude3g")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jmcll"]
+size = Vector2(41, 78)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ft8w5"]
-size = Vector2(44, 81)
+size = Vector2(42, 74)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ude3g"]
+size = Vector2(46, 109)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h54ih"]
 size = Vector2(30, 66)
@@ -137,15 +143,29 @@ limit_smoothed = true
 position_smoothing_enabled = true
 script = ExtResource("2_cam")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 1.5)
+[node name="Phase1CollisionShape" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_jmcll")
+
+[node name="Phase2CollisionShape" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(-1, 3)
 shape = SubResource("RectangleShape2D_ft8w5")
+disabled = true
+
+[node name="Phase3CollisionShape" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(-1, 8.5)
+shape = SubResource("RectangleShape2D_ude3g")
+disabled = true
 
 [node name="InnerHitbox" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InnerHitbox"]
+visible = false
 position = Vector2(1, -1)
 shape = SubResource("RectangleShape2D_h54ih")
 

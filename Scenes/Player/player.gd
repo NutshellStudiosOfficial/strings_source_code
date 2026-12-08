@@ -41,12 +41,19 @@ var current_animation := ""
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
 
+var collision_shapes := []
+
 const PLAYER_PHASE_1_DEFAULT = preload("uid://ymdg1i1n4yv0")
 const PLAYER_PHASE_2_DEFAULT = preload("uid://c2bnto3vlfvqt")
+const PLAYER_PHASE_3_DEFAULT = preload("uid://5kinaad080xa")
+var current_phase := 1
 
 func _ready():
 	# so the player quickly falls to the ground if they spawned above it
 	velocity.y = 1000
+	collision_shapes.append($Phase1CollisionShape)
+	collision_shapes.append($Phase2CollisionShape)
+	collision_shapes.append($Phase3CollisionShape)
 	
 func _unhandled_input(event):
 	if event.is_action_pressed("jump") and not is_jumping and air_time <= COYOTE_TIME:
@@ -55,6 +62,10 @@ func _unhandled_input(event):
 	elif event.is_action_pressed("test_cut_strings"):
 		unstringed = not unstringed
 		print("unstringed is ", unstringed)
+		current_phase += 1
+		if current_phase > 3:
+			current_phase = 1
+		set_phase(current_phase)
 	
 func _physics_process(delta):
 	if dead:
@@ -149,6 +160,7 @@ func _on_death():
 		piece.apply_central_impulse(Vector2.UP.rotated(randf_range(-0.6, 0.6)) * randf_range(250.0, 400.0))
 		piece.angular_velocity = randf_range(-12.0, 12.0)
 		piece.sprite.frame = i
+		piece.set_phase(current_phase)
 
 func set_phase(next_Jimmy_phase):
 	match next_Jimmy_phase:
@@ -156,3 +168,13 @@ func set_phase(next_Jimmy_phase):
 			sprite.texture = PLAYER_PHASE_1_DEFAULT
 		2:
 			sprite.texture = PLAYER_PHASE_2_DEFAULT
+		3:
+			sprite.texture = PLAYER_PHASE_3_DEFAULT
+	call_deferred("_change_phase_collision_shape", next_Jimmy_phase)
+	
+func _change_phase_collision_shape(next_jimmy_phase):
+	for i in range(collision_shapes.size()):
+		if next_jimmy_phase - 1 == i:
+			collision_shapes[i].disabled = false
+		else:
+			collision_shapes[i].disabled = true
