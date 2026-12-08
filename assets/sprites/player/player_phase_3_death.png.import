@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lsmn2mwjmlvq"
-path="res://.godot/imported/death-sheet.png-e1777923aba8bfb146d2924894e11ca4.ctex"
+uid="uid://f3dxx2ql6sra"
+path="res://.godot/imported/player_phase_3_death.png-083bfd0bd32aba88644490da195ec500.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/player/death-sheet.png"
-dest_files=["res://.godot/imported/death-sheet.png-e1777923aba8bfb146d2924894e11ca4.ctex"]
+source_file="res://assets/sprites/player/player_phase_3_death.png"
+dest_files=["res://.godot/imported/player_phase_3_death.png-083bfd0bd32aba88644490da195ec500.ctex"]
 
 [params]
 
