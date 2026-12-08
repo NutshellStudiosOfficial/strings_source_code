@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Strings"
-run/main_scene="uid://dvuypan53ym4a"
+run/main_scene="uid://bgqsyqsunf181"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -26,9 +26,20 @@ Global="*res://Autoloads/Global.gd"
 
 [dialogic]
 
-directories/dch_directory={}
-directories/dtl_directory={}
-layout/style_directory={}
+directories/dch_directory={
+"demon": "res://Dialogue/character/demon.dch"
+}
+directories/dtl_directory={
+"opening": "res://Dialogue/timeline/opening.dtl"
+}
+layout/style_directory={
+"": "res://Dialogue/style/New_File.tres",
+"New_File": "res://Dialogue/style/New_File.tres"
+}
+layout/style_list=["res://Dialogue/style/New_File.tres"]
+layout/default_style="res://Dialogue/style/New_File.tres"
+glossary/default_case_sensitive=true
+variables={}
 
 [display]
 
