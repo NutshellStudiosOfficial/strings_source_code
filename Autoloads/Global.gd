@@ -2,8 +2,17 @@ extends Node
 
 var PlayerScene = preload("res://Scenes/Player/Player.tscn")
 var player : Player
+
+var ui_layer : CanvasLayer
+
+# fade in and out
+var fade_rect : ColorRect 
+var _fade_tween : Tween
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	ui_layer = CanvasLayer.new()
+	add_child(ui_layer)
+	ui_layer.layer = 10
 	_load()
 		
 func _load():
@@ -37,3 +46,32 @@ func reload():
 
 func set_camera_bounds(bounds: Rect2i):
 	player.camera.set_bounds(bounds)
+	
+func fade_in(color: Color, duration: float):
+	if _fade_tween and _fade_tween.is_valid():
+		_fade_tween.kill()
+	if fade_rect:
+		fade_rect.queue_free()
+	fade_rect = ColorRect.new()
+	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fade_rect.color = color
+	fade_rect.modulate.a = 0
+	ui_layer.add_child(fade_rect)
+	fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(fade_rect, "modulate:a", 1.0, duration)
+	await _fade_tween.finished
+
+func fade_out(duration: float):
+	if not fade_rect:
+		push_error("Tried to fade out without a fade in")
+	if _fade_tween and _fade_tween.is_valid():
+		_fade_tween.kill()
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(fade_rect, "modulate:a", 0.0, duration)
+	await _fade_tween.finished
+	fade_rect.queue_free()
+	
+
+func fade_in_white():
+	await fade_in(Color.WHITE, 1.6)
