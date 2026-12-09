@@ -26,6 +26,10 @@ func _load():
 	player = PlayerScene.instantiate()
 	scene.add_child(player)
 	player.global_position = spawn.global_position
+	if scene is Level:
+		## Eventually everything above can be moved here. I just don't want to break things in case someone has started working on levels
+		await get_tree().process_frame
+		scene.setup(player)
 
 func change_scene(path: String):
 	var err := get_tree().change_scene_to_file(path)
