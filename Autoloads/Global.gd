@@ -48,8 +48,11 @@ func reload():
 		await get_tree().process_frame
 	_load()
 
-func set_camera_bounds(bounds: Rect2i):
-	player.camera.set_bounds(bounds)
+func set_camera_bounds(key: Variant, bounds: Rect2i, offset: Vector2):
+	player.camera.set_bounds(key, bounds, offset)
+
+func remove_camera_bounds(key: Variant):
+	player.camera.remove_bounds(key)
 	
 func fade_in(color: Color, duration: float):
 	if _fade_tween and _fade_tween.is_valid():

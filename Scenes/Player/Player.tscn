@@ -124,6 +124,7 @@ size = Vector2(46, 109)
 size = Vector2(30, 66)
 
 [node name="Player" type="CharacterBody2D"]
+collision_layer = 9
 script = ExtResource("1_ft8w5")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -169,4 +170,5 @@ visible = false
 position = Vector2(1, -1)
 shape = SubResource("RectangleShape2D_h54ih")
 
+[connection signal="area_entered" from="InnerHitbox" to="." method="_on_inner_hitbox_area_entered"]
 [connection signal="body_entered" from="InnerHitbox" to="." method="_on_inner_hitbox_body_entered"]

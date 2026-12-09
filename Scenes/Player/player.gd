@@ -5,8 +5,8 @@ class_name Player
 
 const DeathPiece = preload("res://Scenes/Player/PlayerDeathPiece.tscn")
 # RUNNING LEFT/RIGHT
-const MOVE_SPEED := 144 # Walking/running
-const MOVE_ACCELERATION := 1440 # Should take only a fraction of a second to hit max speed
+const MOVE_SPEED := 192 # Walking/running
+const MOVE_ACCELERATION := 1920 # Should take only a fraction of a second to hit max speed
 var move_speed := 0.0
 
 # JUMPING AND FALLING
@@ -146,6 +146,10 @@ func _on_inner_hitbox_body_entered(_body):
 	if not dead:
 		call_deferred("_on_death")
 
+
+func _on_inner_hitbox_area_entered(_area):
+	if not dead:
+		call_deferred("_on_death")
 
 
 func _on_death():
