@@ -1,3 +1,4 @@
+@tool
 extends StaticBody2D
 
 class_name ColoredBlock
@@ -6,14 +7,14 @@ class_name ColoredBlock
 
 @onready var sprite := $Sprite2D
 @onready var init_sprite_frame = sprite.frame
-@onready var init_physics_layer = collision_layer
-
+var init_physics_layer
+func _init():
+	init_physics_layer = collision_layer
 func _ready():
 	if color == SwitchBlock.SwitchBlockColor.BLUE:
 		add_to_group("blue_blocks")
 	else:
 		add_to_group("orange_blocks")
-	deactivate()
 
 func activate():
 	collision_layer = init_physics_layer

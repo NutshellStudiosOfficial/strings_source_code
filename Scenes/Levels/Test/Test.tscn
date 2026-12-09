@@ -1,7 +1,8 @@
-[gd_scene load_steps=14 format=4 uid="uid://dvuypan53ym4a"]
+[gd_scene load_steps=15 format=4 uid="uid://dvuypan53ym4a"]
 
 [ext_resource type="TileSet" uid="uid://jr6c5xfohqq2" path="res://Scenes/Levels/Test/Test.tres" id="1_6rbyg"]
 [ext_resource type="Texture2D" uid="uid://71ky1jllndo5" path="res://assets/bg/bg_phase_1.png" id="1_cq3rf"]
+[ext_resource type="Script" uid="uid://rkcddj80fsck" path="res://Scenes/Levels/Level.gd" id="1_xh3re"]
 [ext_resource type="PackedScene" uid="uid://b4mt2751wdxnq" path="res://Scenes/Levels/PlayerSpawn.tscn" id="2_ux546"]
 [ext_resource type="PackedScene" uid="uid://dg2x6gl7gp8fr" path="res://Scenes/Entities/Goal/Goal.tscn" id="3_6rbyg"]
 [ext_resource type="PackedScene" uid="uid://bofeg23xhsl5e" path="res://Scenes/Entities/SwitchBlocks/SwitchBlockBlue.tscn" id="6_7uidu"]
@@ -24,6 +25,10 @@ resource_local_to_scene = true
 size = Vector2(786, 333)
 
 [node name="Test" type="Node2D"]
+script = ExtResource("1_xh3re")
+player_phase = 2
+blue_blocks_on = false
+orange_blocks_on = false
 
 [node name="Background" type="Sprite2D" parent="."]
 position = Vector2(167, -328)
@@ -47,18 +52,22 @@ position = Vector2(-563, -178)
 
 [node name="ColoredBlockBlue" parent="." instance=ExtResource("6_mx8d3")]
 position = Vector2(-650, -286)
+collision_layer = 0
 
 [node name="ColoredBlockBlue2" parent="." instance=ExtResource("6_mx8d3")]
 position = Vector2(-656, -39)
+collision_layer = 0
 
 [node name="SwitchBlockOrange" parent="." instance=ExtResource("7_mx8d3")]
 position = Vector2(-747, -181)
 
 [node name="ColoredBlockOrange" parent="." instance=ExtResource("8_6x8ap")]
 position = Vector2(-978, -248)
+collision_layer = 0
 
 [node name="ColoredBlockOrange2" parent="." instance=ExtResource("8_6x8ap")]
 position = Vector2(-891, -249)
+collision_layer = 0
 
 [node name="CameraBounds" parent="." instance=ExtResource("9_70rbc")]
 position = Vector2(-911, -266)
