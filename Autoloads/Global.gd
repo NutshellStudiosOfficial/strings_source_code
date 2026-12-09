@@ -69,6 +69,7 @@ func fade_in(color: Color, duration: float):
 func fade_out(duration: float):
 	if not fade_rect:
 		push_error("Tried to fade out without a fade in")
+		return
 	if _fade_tween and _fade_tween.is_valid():
 		_fade_tween.kill()
 	_fade_tween = create_tween()
