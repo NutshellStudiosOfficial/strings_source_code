@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://hgfx8q55fx6g"]
+[gd_scene load_steps=19 format=4 uid="uid://hgfx8q55fx6g"]
 
 [ext_resource type="Script" uid="uid://rkcddj80fsck" path="res://Scenes/Levels/Level.gd" id="1_1r7g3"]
 [ext_resource type="TileSet" uid="uid://cx6p04vvw7mcf" path="res://Scenes/Levels/phase_1_tileset.tres" id="2_mmd3d"]
@@ -35,7 +35,7 @@ size = Vector2(713, 611)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x5l5s"]
 resource_local_to_scene = true
-size = Vector2(644, 2228)
+size = Vector2(644, 2244)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vy7kb"]
 resource_local_to_scene = true
@@ -44,6 +44,35 @@ size = Vector2(970, 670)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_co2wi"]
 resource_local_to_scene = true
 size = Vector2(531, 667)
+
+[sub_resource type="GDScript" id="GDScript_co2wi"]
+resource_name = "saws-from-below"
+script/source = "extends Node
+
+const SawNode = preload(\"res://Scenes/Entities/Saw/Saw.tscn\")
+@export var startx := -100
+@export var starty := 400
+@export var endx := 1400
+@export var stepx := 80.0
+@export var saw_speed := 64.0
+
+
+func _ready():
+	await get_tree().physics_frame
+	var path := Path2D.new()
+	get_parent().add_child(path)
+	path.curve = Curve2D.new()
+	path.curve.add_point(Vector2(startx, starty))
+	path.curve.add_point(Vector2(startx, -3000))
+	for i in range(startx, endx + 1, stepx):
+		var follow := PathFollow2D.new()
+		path.add_child(follow)
+		follow.v_offset = i + startx
+		var saw = SawNode.instantiate()
+		saw.speed = saw_speed
+		follow.add_child(saw)
+		
+"
 
 [node name="TestV2" type="Node2D"]
 script = ExtResource("1_1r7g3")
@@ -190,19 +219,18 @@ loop = false
 speed = 128.0
 
 [node name="CameraBounds" type="Node2D" parent="."]
-visible = false
 
 [node name="CameraBounds" parent="CameraBounds" instance=ExtResource("4_0qdf2")]
 
 [node name="CollisionShape2D" parent="CameraBounds/CameraBounds" index="0"]
-position = Vector2(-32.5, 63.5)
+position = Vector2(4, 250)
 shape = SubResource("RectangleShape2D_4quvp")
 
 [node name="CameraBounds2" parent="CameraBounds" instance=ExtResource("4_0qdf2")]
 offset = Vector2(0, -160)
 
 [node name="CollisionShape2D" parent="CameraBounds/CameraBounds2" index="0"]
-position = Vector2(2, -1391)
+position = Vector2(2, -1383)
 shape = SubResource("RectangleShape2D_x5l5s")
 
 [node name="CameraBounds3" parent="CameraBounds" instance=ExtResource("4_0qdf2")]
@@ -219,12 +247,12 @@ position = Vector2(1064, -1015)
 position = Vector2(13.5, -203.5)
 shape = SubResource("RectangleShape2D_co2wi")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="CameraBounds/CameraBounds4"]
-position = Vector2(13.5, -203.5)
-shape = SubResource("RectangleShape2D_co2wi")
-
 [node name="Goal" parent="." instance=ExtResource("10_co2wi")]
 position = Vector2(8, -1304)
+
+[node name="CreateSawsFromBelow" type="Node" parent="."]
+script = SubResource("GDScript_co2wi")
+starty = 600
 
 [editable path="CameraBounds/CameraBounds"]
 [editable path="CameraBounds/CameraBounds2"]

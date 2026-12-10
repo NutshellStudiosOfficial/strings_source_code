@@ -1,6 +1,8 @@
 extends Node
 
-var PlayerScene = preload("res://Scenes/Player/Player.tscn")
+var PlayerPhase1 = preload("res://Scenes/Player/PlayerPhase1.tscn")
+var PlayerPhase2 = preload("res://Scenes/Player/PlayerPhase2.tscn")
+var PlayerPhase3 = preload("res://Scenes/Player/PlayerPhase3.tscn")
 var player : Player
 
 var ui_layer : CanvasLayer
@@ -23,7 +25,16 @@ func _load():
 	if spawn == null:
 		player = null
 		return
-	player = PlayerScene.instantiate()
+	var phase = 1
+	if "player_phase" in scene:
+		phase = scene.player_phase
+	match phase:
+		1:
+			player = PlayerPhase1.instantiate()
+		2:
+			player = PlayerPhase2.instantiate()
+		3:
+			player = PlayerPhase3.instantiate()
 	scene.add_child(player)
 	player.global_position = spawn.global_position
 	if scene is Level:
@@ -79,7 +90,12 @@ func fade_out(duration: float):
 	_fade_tween.tween_property(fade_rect, "modulate:a", 0.0, duration)
 	await _fade_tween.finished
 	fade_rect.queue_free()
-	
+
+func clear_fade():
+	if fade_rect:
+		fade_rect.queue_free()
+	if _fade_tween and _fade_tween.is_valid():
+		_fade_tween.kill()
 
 func fade_in_white():
 	await fade_in(Color.WHITE, 1.6)

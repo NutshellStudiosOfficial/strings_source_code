@@ -1,15 +1,19 @@
+@tool
 extends Area2D
 
+
+class_name Saw
 
 @export var speed := 64.0
 @export var reverse := false
 
 const ROTATION_SPEED := PI * 4.0
+const ROTATION_STEP := deg_to_rad(30.0)
 
 @onready var _sprite = $Sprite2D
 var _path_follow : PathFollow2D
 var _path_length : float
-
+var _rotation := 0.0
 func _ready():
 	var parent = get_parent()
 	if parent is PathFollow2D:
@@ -21,6 +25,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	_rotation = wrapf(_rotation + ROTATION_SPEED * delta, 0.0, TAU)
+	_sprite.rotation = snappedf(_rotation, ROTATION_STEP)
 	_sprite.rotate(ROTATION_SPEED * delta)
 
 func _physics_process(delta: float):
