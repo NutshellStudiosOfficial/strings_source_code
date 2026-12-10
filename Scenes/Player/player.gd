@@ -41,7 +41,9 @@ var current_animation := ""
 
 @onready var camera = $Camera2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var strings_animation_player: AnimationPlayer = $StringsAnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var strings: Node2D = $Strings
 
 var collision_shapes := []
 
@@ -94,7 +96,12 @@ func _physics_process(delta):
 	if is_on_ceiling():
 		has_hit_ceiling = true
 	var direction = Input.get_axis("ui_left", "ui_right")
-	sprite.flip_h = true if direction < 0.0 else false
+	if direction < 0.0:
+		sprite.flip_h = true;
+		strings.scale = Vector2(-1, 1);
+	else:
+		sprite.flip_h = false;
+		strings.scale = Vector2(1, 1);
 	if time_until_strings_reattach > 0.0 and unstringed:
 		time_until_strings_reattach -= delta
 		if time_until_strings_reattach <= 0.0:
@@ -128,13 +135,14 @@ func _update_animation() -> void:
 		else:
 			next_animation = ANIM_RISING
 	elif absf(velocity.x) > MOVE_ANIM_THRESHOLD:
-		next_animation = ANIM_MOVE
+		next_animation = ANIM_RISING
 	
 	if next_animation != current_animation:
 		current_animation = next_animation
 		animation_player.play(next_animation)
 
 func cut_strings() -> float:
+	strings_animation_player.play("cut")
 	unstringed = true
 	time_until_strings_reattach = TIME_UNTIL_STRINGS_REATTACH
 	print("strings cut")
