@@ -1,0 +1,260 @@
+[gd_scene load_steps=19 format=4 uid="uid://hgfx8q55fx6g"]
+
+[ext_resource type="Script" uid="uid://rkcddj80fsck" path="res://Scenes/Levels/Level.gd" id="1_1r7g3"]
+[ext_resource type="TileSet" uid="uid://cx6p04vvw7mcf" path="res://Scenes/Levels/phase_1_tileset.tres" id="2_mmd3d"]
+[ext_resource type="PackedScene" uid="uid://b4mt2751wdxnq" path="res://Scenes/Levels/PlayerSpawn.tscn" id="3_3qgp0"]
+[ext_resource type="PackedScene" uid="uid://cgbdwnxbc7a8p" path="res://Scenes/Levels/CameraBounds.tscn" id="4_0qdf2"]
+[ext_resource type="PackedScene" uid="uid://cvgbumck0dw3e" path="res://Scenes/Entities/SwitchBlocks/ColoredBlockOrange.tscn" id="5_4quvp"]
+[ext_resource type="PackedScene" uid="uid://c7micbnx6ihti" path="res://Scenes/Entities/SwitchBlocks/SwitchBlockOrange.tscn" id="5_x5l5s"]
+[ext_resource type="PackedScene" uid="uid://mdfpv1tq88up" path="res://Scenes/Entities/Saw/Saw.tscn" id="6_ask1q"]
+[ext_resource type="PackedScene" uid="uid://c0cv8yjg18qbl" path="res://Scenes/Entities/SwitchBlocks/ColoredBlockBlue.tscn" id="7_vy7kb"]
+[ext_resource type="PackedScene" uid="uid://bofeg23xhsl5e" path="res://Scenes/Entities/SwitchBlocks/SwitchBlockBlue.tscn" id="8_co2wi"]
+[ext_resource type="PackedScene" uid="uid://dg2x6gl7gp8fr" path="res://Scenes/Entities/Goal/Goal.tscn" id="10_co2wi"]
+
+[sub_resource type="Curve2D" id="Curve2D_x5l5s"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -299, -450, 0, 0, 0, 0, 275, -450)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_vy7kb"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 475, -1096, 0, 0, 0, 0, 475, -887)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_co2wi"]
+_data = {
+"points": PackedVector2Array(-32.655514, 0, 32.655514, 0, 580, -1148, 0, 0, 0, 0, 760, -1148)
+}
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4quvp"]
+resource_local_to_scene = true
+size = Vector2(713, 611)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x5l5s"]
+resource_local_to_scene = true
+size = Vector2(644, 2244)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vy7kb"]
+resource_local_to_scene = true
+size = Vector2(970, 670)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_co2wi"]
+resource_local_to_scene = true
+size = Vector2(531, 667)
+
+[sub_resource type="GDScript" id="GDScript_co2wi"]
+resource_name = "saws-from-below"
+script/source = "extends Node
+
+const SawNode = preload(\"res://Scenes/Entities/Saw/Saw.tscn\")
+@export var startx := -100
+@export var starty := 400
+@export var endx := 1400
+@export var stepx := 80.0
+@export var saw_speed := 64.0
+
+
+func _ready():
+	await get_tree().physics_frame
+	var path := Path2D.new()
+	get_parent().add_child(path)
+	path.curve = Curve2D.new()
+	path.curve.add_point(Vector2(startx, starty))
+	path.curve.add_point(Vector2(startx, -3000))
+	for i in range(startx, endx + 1, stepx):
+		var follow := PathFollow2D.new()
+		path.add_child(follow)
+		follow.v_offset = i + startx
+		var saw = SawNode.instantiate()
+		saw.speed = saw_speed
+		follow.add_child(saw)
+		
+"
+
+[node name="TestV2" type="Node2D"]
+script = ExtResource("1_1r7g3")
+blue_blocks_on = false
+orange_blocks_on = false
+metadata/_custom_type_script = "uid://rkcddj80fsck"
+
+[node name="Terrain" type="TileMapLayer" parent="."]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAACAP3/AAABAAEAAAACAPz/AAABAAEAAAADAPz/AAABAAEAAAADAP3/AAABAAEAAAD//wAAAAABAAAAAAAAAAAAAAABAAAAAAD9//3/AAABAAEAAAD9//z/AAABAAEAAAD8//z/AAABAAEAAAD7//z/AAABAAEAAAD7//3/AAABAAEAAAD8//3/AAABAAEAAAD7//7/AAABAAEAAAD7////AAABAAEAAAD+//z/AAABAAEAAAD+//3/AAABAAEAAAABAPz/AAABAAEAAAABAP3/AAABAAEAAAD+//v/AAABAAEAAAABAPv/AAABAAEAAAD9//v/AAABAAEAAAD9//r/AAABAAEAAAD8//r/AAABAAEAAAD8//v/AAABAAEAAAD8//n/AAABAAEAAAD9//n/AAABAAEAAAACAPr/AAABAAEAAAACAPn/AAABAAEAAAADAPn/AAABAAEAAAADAPr/AAABAAEAAAACAPv/AAABAAEAAAADAPv/AAABAAEAAAD8//j/AAABAAEAAAD9//j/AAABAAEAAAD9//f/AAABAAEAAAD8//f/AAABAAEAAAD8//b/AAABAAEAAAD9//b/AAABAAEAAAACAPj/AAABAAEAAAADAPj/AAABAAEAAAADAPf/AAABAAEAAAACAPf/AAABAAEAAAD9//X/AAABAAEAAAD9//T/AAABAAEAAAD8//T/AAABAAEAAAD8//X/AAABAAEAAAACAPT/AAABAAEAAAACAPX/AAABAAEAAAACAPb/AAABAAEAAAADAPb/AAABAAEAAAADAPX/AAABAAEAAAADAPT/AAABAAEAAAD+//P/AAABAAEAAAD9//P/AAABAAEAAAD8//P/AAABAAEAAAABAPP/AAABAAEAAAACAPP/AAABAAEAAAD+//L/AAABAAEAAAD9//L/AAABAAEAAAD8//L/AAABAAEAAAABAPL/AAABAAAAAAACAPL/AAABAAAAAAADAPL/AAABAAAAAAADAPP/AAABAAEAAAAEAPL/AAABAAAAAAAEAPP/AAABAAEAAAAFAPL/AAABAAAAAAAGAPP/AAABAAEAAAAFAPP/AAABAAEAAAD+/+7/AAABAAEAAAD//+7/AAABAAEAAAAAAO7/AAABAAEAAAABAO7/AAABAAEAAAAFAO7/AAABAAEAAAAGAO7/AAABAAEAAAAHAO7/AAABAAEAAAAIAO7/AAABAAEAAAAGAPL/AAABAAAAAAAHAPL/AAABAAAAAAAIAPL/AAABAAAAAAAIAPP/AAABAAEAAAAHAPP/AAABAAEAAAACAO7/AAABAAEAAAACAO3/AAABAAEAAAADAO7/AAADAAIAAFADAO3/AAADAAIAAFACAOz/AAABAAAAAAADAOz/AAABAAAAAAAEAOz/AAABAAAAAAAFAOz/AAABAAAAAAAFAO3/AAABAAEAAAAJAPL/AAABAAAAAAAKAPL/AAABAAAAAAALAPL/AAABAAAAAAAMAPL/AAABAAAAAAAKAPP/AAABAAEAAAAJAPP/AAABAAEAAAALAPP/AAABAAEAAAAMAPP/AAABAAEAAAANAPL/AAABAAAAAAAOAPL/AAABAAAAAAANAPP/AAABAAEAAAAOAPP/AAABAAEAAAAGAO3/AAABAAEAAAAGAOz/AAABAAAAAAAHAO3/AAABAAAAAAAIAO3/AAABAAAAAAAIAOj/AAABAAEAAAAJAOj/AAABAAEAAAAKAOj/AAABAAEAAAALAOj/AAABAAEAAAAMAOj/AAABAAEAAAAJAOn/AAADAAIAADAKAOn/AAADAAIAADALAOn/AAADAAIAADAIAOn/AAADAAIAADAMAOn/AAABAAEAAAAMAOr/AAABAAEAAAAMAOv/AAABAAEAAAAMAOz/AAABAAEAAAAMAO3/AAABAAEAAAAMAO7/AAABAAEAAAAPAPL/AAABAAAAAAAPAPP/AAABAAEAAAAQAPP/AAABAAEAAAARAPP/AAABAAEAAAAQAPL/AAABAAAAAAASAPL/AAABAAAAAAATAPL/AAABAAAAAAASAPP/AAABAAEAAAANAOj/AAADAAIAADAOAOj/AAADAAIAADAPAOj/AAADAAIAADAQAOj/AAADAAIAADATAOj/AAADAAIAADAUAOj/AAACAAEAAAANAOf/AAADAAEAAAAOAOf/AAADAAEAAAAPAOf/AAADAAEAAAAQAOf/AAADAAEAAAARAOf/AAADAAEAAAASAOf/AAADAAEAAAATAOf/AAADAAEAAAAUAOf/AAADAAEAAAAVAOf/AAADAAEAAAAWAOf/AAADAAEAAAARAOj/AAADAAIAADARAO7/AAABAAEAAAARAPL/AAABAAAAAAD8////AAABAAEAAAD8//7/AAABAAEAAAD9//7/AAABAAEAAAD+//7/AAABAAEAAAD+////AAABAAEAAAD9////AAABAAEAAAABAP7/AAABAAEAAAABAP//AAABAAEAAAACAP//AAABAAEAAAADAP//AAABAAEAAAADAP7/AAABAAEAAAACAP7/AAABAAEAAAD+/+z/AAABAAEAAAD//+z/AAABAAAAAAAAAOz/AAABAAAAAAABAOz/AAABAAAAAAABAO3/AAABAAEAAAAAAO3/AAABAAEAAAD//+3/AAABAAEAAAD+/+3/AAABAAEAAAD+/+v/AAABAAEAAAD+/+r/AAABAAEAAAD+/+n/AAABAAEAAAD+/+j/AAABAAEAAAD//+j/AAABAAEAAAAAAOj/AAABAAEAAAABAOj/AAABAAEAAAACAOj/AAABAAEAAAADAOj/AAABAAEAAAAEAOj/AAABAAEAAAAFAOj/AAABAAEAAAAGAOj/AAABAAEAAAAHAOj/AAABAAEAAAD+/wAAAAABAAEAAAD9/wAAAAABAAEAAAD8/wAAAAABAAEAAAD7/wAAAAABAAEAAAABAAAAAAABAAEAAAACAAAAAAABAAEAAAADAAAAAAABAAEAAAATAPP/AAACAAEAAAAUAPP/AAACAAEAAAAUAPL/AAACAAEAAAAUAPH/AAACAAEAAAAUAPD/AAACAAEAAAAUAO//AAACAAEAAAAUAO7/AAACAAEAAAAUAO3/AAACAAEAAAAUAOz/AAACAAEAAAAUAOv/AAACAAEAAAAUAOr/AAACAAEAAAAUAOn/AAACAAEAAAD+/+//AAABAAEAAAD+//D/AAABAAEAAAD+//H/AAABAAEAAAAMAOf/AAABAAEAAAALAOf/AAABAAEAAAAKAOf/AAABAAEAAAAJAOf/AAABAAEAAAAIAOf/AAABAAEAAAAHAOf/AAABAAEAAAAGAOf/AAABAAEAAAAFAOf/AAABAAEAAAAEAOf/AAABAAEAAAADAOf/AAABAAEAAAACAOf/AAABAAEAAAABAOf/AAABAAEAAAAAAOf/AAABAAEAAAD//+f/AAABAAEAAAD+/+f/AAABAAEAAAA=")
+tile_set = ExtResource("2_mmd3d")
+
+[node name="TerrainOff16" type="TileMapLayer" parent="."]
+position = Vector2(16, 16)
+scale = Vector2(2, 2)
+tile_set = ExtResource("2_mmd3d")
+
+[node name="PlayerSpawn" parent="." instance=ExtResource("3_3qgp0")]
+position = Vector2(0, -60)
+
+[node name="Entities" type="Node2D" parent="."]
+
+[node name="Saw2" parent="Entities" instance=ExtResource("6_ask1q")]
+position = Vector2(-77, -742)
+speed = 128.0
+
+[node name="Saw3" parent="Entities" instance=ExtResource("6_ask1q")]
+position = Vector2(78, -741)
+speed = 128.0
+
+[node name="Saw4" parent="Entities" instance=ExtResource("6_ask1q")]
+position = Vector2(1121, -1243)
+speed = 128.0
+
+[node name="Saw7" parent="Entities" instance=ExtResource("6_ask1q")]
+position = Vector2(1125, -891)
+speed = 128.0
+
+[node name="Saw5" parent="Entities" instance=ExtResource("6_ask1q")]
+position = Vector2(1122, -1197)
+speed = 128.0
+
+[node name="Saw6" parent="Entities" instance=ExtResource("6_ask1q")]
+position = Vector2(1123, -1147)
+speed = 128.0
+
+[node name="ColoredBlockOrange" parent="Entities" instance=ExtResource("5_4quvp")]
+position = Vector2(-32, -288)
+collision_layer = 0
+
+[node name="ColoredBlockOrange2" parent="Entities" instance=ExtResource("5_4quvp")]
+position = Vector2(32, -288)
+collision_layer = 0
+
+[node name="SwitchBlockOrange" parent="Entities" instance=ExtResource("5_x5l5s")]
+position = Vector2(-32, -441)
+
+[node name="SwitchBlockOrange2" parent="Entities" instance=ExtResource("5_x5l5s")]
+position = Vector2(32, -441)
+
+[node name="Path2D" type="Path2D" parent="Entities"]
+curve = SubResource("Curve2D_x5l5s")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Entities/Path2D"]
+position = Vector2(-299, -450)
+loop = false
+
+[node name="Saw" parent="Entities/Path2D/PathFollow2D" instance=ExtResource("6_ask1q")]
+speed = 128.0
+
+[node name="PathFollow2D2" type="PathFollow2D" parent="Entities/Path2D"]
+position = Vector2(275, -450)
+progress = 574.0
+loop = false
+
+[node name="Saw2" parent="Entities/Path2D/PathFollow2D2" instance=ExtResource("6_ask1q")]
+speed = 128.0
+reverse = true
+
+[node name="ColoredBlockBlue" parent="Entities" instance=ExtResource("7_vy7kb")]
+position = Vector2(-32, -864)
+collision_layer = 0
+
+[node name="ColoredBlockBlue3" parent="Entities" instance=ExtResource("7_vy7kb")]
+position = Vector2(345, -1056)
+collision_layer = 0
+
+[node name="ColoredBlockBlue4" parent="Entities" instance=ExtResource("7_vy7kb")]
+position = Vector2(345, -991)
+collision_layer = 0
+
+[node name="ColoredBlockBlue6" parent="Entities" instance=ExtResource("7_vy7kb")]
+position = Vector2(656, -1385)
+collision_layer = 0
+
+[node name="ColoredBlockBlue8" parent="Entities" instance=ExtResource("7_vy7kb")]
+position = Vector2(592, -1385)
+collision_layer = 0
+
+[node name="ColoredBlockBlue7" parent="Entities" instance=ExtResource("7_vy7kb")]
+position = Vector2(720, -1385)
+collision_layer = 0
+
+[node name="ColoredBlockBlue5" parent="Entities" instance=ExtResource("7_vy7kb")]
+position = Vector2(345, -928)
+collision_layer = 0
+
+[node name="ColoredBlockBlue2" parent="Entities" instance=ExtResource("7_vy7kb")]
+position = Vector2(31, -864)
+collision_layer = 0
+
+[node name="SwitchBlockBlue" parent="Entities" instance=ExtResource("8_co2wi")]
+position = Vector2(-33, -1037)
+
+[node name="SwitchBlockBlue2" parent="Entities" instance=ExtResource("8_co2wi")]
+position = Vector2(33, -1037)
+
+[node name="SwitchBlockBlue3" parent="Entities" instance=ExtResource("8_co2wi")]
+position = Vector2(286, -1186)
+
+[node name="SwitchBlockBlue4" parent="Entities" instance=ExtResource("8_co2wi")]
+position = Vector2(1179, -1502)
+
+[node name="Path2D2" type="Path2D" parent="Entities"]
+curve = SubResource("Curve2D_vy7kb")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Entities/Path2D2"]
+position = Vector2(474.99997, -991.4999)
+rotation = 1.5707964
+progress = 104.5
+loop = false
+
+[node name="Saw" parent="Entities/Path2D2/PathFollow2D" instance=ExtResource("6_ask1q")]
+speed = 128.0
+
+[node name="Path2D3" type="Path2D" parent="Entities"]
+curve = SubResource("Curve2D_co2wi")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Entities/Path2D3"]
+position = Vector2(580, -1148)
+loop = false
+
+[node name="Saw" parent="Entities/Path2D3/PathFollow2D" instance=ExtResource("6_ask1q")]
+speed = 128.0
+
+[node name="CameraBounds" type="Node2D" parent="."]
+
+[node name="CameraBounds" parent="CameraBounds" instance=ExtResource("4_0qdf2")]
+
+[node name="CollisionShape2D" parent="CameraBounds/CameraBounds" index="0"]
+position = Vector2(4, 250)
+shape = SubResource("RectangleShape2D_4quvp")
+
+[node name="CameraBounds2" parent="CameraBounds" instance=ExtResource("4_0qdf2")]
+offset = Vector2(0, -160)
+
+[node name="CollisionShape2D" parent="CameraBounds/CameraBounds2" index="0"]
+position = Vector2(2, -1383)
+shape = SubResource("RectangleShape2D_x5l5s")
+
+[node name="CameraBounds3" parent="CameraBounds" instance=ExtResource("4_0qdf2")]
+position = Vector2(900, -1089)
+
+[node name="CollisionShape2D" parent="CameraBounds/CameraBounds3" index="0"]
+position = Vector2(-580, -130)
+shape = SubResource("RectangleShape2D_vy7kb")
+
+[node name="CameraBounds4" parent="CameraBounds" instance=ExtResource("4_0qdf2")]
+position = Vector2(1064, -1015)
+
+[node name="CollisionShape2D" parent="CameraBounds/CameraBounds4" index="0"]
+position = Vector2(13.5, -203.5)
+shape = SubResource("RectangleShape2D_co2wi")
+
+[node name="Goal" parent="." instance=ExtResource("10_co2wi")]
+position = Vector2(8, -1304)
+
+[node name="CreateSawsFromBelow" type="Node" parent="."]
+script = SubResource("GDScript_co2wi")
+starty = 600
+
+[editable path="CameraBounds/CameraBounds"]
+[editable path="CameraBounds/CameraBounds2"]
+[editable path="CameraBounds/CameraBounds3"]
+[editable path="CameraBounds/CameraBounds4"]

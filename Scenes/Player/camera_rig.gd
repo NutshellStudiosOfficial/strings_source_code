@@ -17,12 +17,15 @@ var _shake := 0.0
 var _was_on_floor := true
 var _was_on_ceiling := false
 var _cam := Vector2.ZERO
+var _offset := Vector2.ZERO
+var _stack := []
 
 
 func _ready() -> void:
 	var body := get_parent() as Player
 	_was_on_floor = body != null and body.is_on_floor()
 	_cam = global_position
+	_stack.append([self, Rect2i(limit_left, limit_top, limit_right, limit_bottom), offset])
 
 
 func _physics_process(delta: float) -> void:
@@ -57,7 +60,7 @@ func _physics_process(delta: float) -> void:
 	offset = Vector2.ZERO
 	# Shake goes on after the rounding: it must be whole pixels itself, otherwise the
 	# snap swallows it, and it must not go through the smoothing or that low-passes it.
-	position = (_cam - p).round() + shake_px
+	position = (_cam - p).round() + shake_px + _offset
 
 
 func _shake_step() -> Vector2:
@@ -70,8 +73,28 @@ func _shake_step() -> Vector2:
 func shake(amount: float) -> void:
 	_shake = maxf(_shake, amount)
 
-func set_bounds(bounds: Rect2i):
+func set_bounds(key: Variant, bounds: Rect2i, p_offset: Vector2):
 	limit_top = bounds.position.y
 	limit_left = bounds.position.x
 	limit_bottom = bounds.end.y
 	limit_right = bounds.end.x
+	_offset = p_offset
+	
+	_stack.append([key, bounds, offset])
+
+func remove_bounds(key: Variant):
+	for i in range(_stack.size() - 1, -1, -1):
+		if _stack[i][0] == key:
+			if i == _stack.size() - 1:
+				# We are removing the current bounds, so use the next bounds in the stack instead
+				# There will always be a previous bound since we add the default bounds as the first element
+				var bounds = _stack[i-1][1]
+				var new_offset = _stack[i-1][2]
+				limit_top = bounds.position.y
+				limit_left = bounds.position.x
+				limit_bottom = bounds.end.y
+				limit_right = bounds.end.x
+				_offset = new_offset
+			_stack.remove_at(i)
+			break
+		

@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://mdfpv1tq88up"]
+
+[ext_resource type="Script" uid="uid://dri7aiygq3ygc" path="res://Scenes/Entities/Saw/saw.gd" id="1_4e536"]
+[ext_resource type="Texture2D" uid="uid://dooxlk4cev5pq" path="res://assets/sprites/sawblade-Sheet.png" id="2_4e536"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4e536"]
+radius = 21.023796
+
+[node name="Saw" type="Area2D"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_4e536")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 2.1005435
+texture = ExtResource("2_4e536")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_4e536")
