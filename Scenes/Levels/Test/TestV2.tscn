@@ -1,7 +1,7 @@
 [gd_scene load_steps=19 format=4 uid="uid://hgfx8q55fx6g"]
 
 [ext_resource type="Script" uid="uid://rkcddj80fsck" path="res://Scenes/Levels/Level.gd" id="1_1r7g3"]
-[ext_resource type="TileSet" uid="uid://cx6p04vvw7mcf" path="res://Scenes/Levels/phase_1_tileset.tres" id="2_mmd3d"]
+[ext_resource type="TileSet" uid="uid://bsfn5hxwvtwpn" path="res://Scenes/Levels/phase_1_tileset.tres" id="2_mmd3d"]
 [ext_resource type="PackedScene" uid="uid://b4mt2751wdxnq" path="res://Scenes/Levels/PlayerSpawn.tscn" id="3_3qgp0"]
 [ext_resource type="PackedScene" uid="uid://cgbdwnxbc7a8p" path="res://Scenes/Levels/CameraBounds.tscn" id="4_0qdf2"]
 [ext_resource type="PackedScene" uid="uid://cvgbumck0dw3e" path="res://Scenes/Entities/SwitchBlocks/ColoredBlockOrange.tscn" id="5_4quvp"]
