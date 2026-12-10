@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://clnkunvq21iy6"]
+
+[ext_resource type="PackedScene" uid="uid://wndt0togm5xn" path="res://Scenes/Player/Player.tscn" id="1_10twr"]
+[ext_resource type="Texture2D" uid="uid://c2bnto3vlfvqt" path="res://assets/sprites/player/player_phase_2_default.png" id="2_uht2r"]
+
+[node name="Player" instance=ExtResource("1_10twr")]
+phase = 2
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("2_uht2r")
+
+[node name="Phase1CollisionShape" parent="." index="5"]
+disabled = true
+
+[node name="Phase2CollisionShape" parent="." index="6"]
+disabled = false

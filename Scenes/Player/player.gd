@@ -4,6 +4,8 @@ class_name Player
 
 
 const DeathPiece = preload("res://Scenes/Player/PlayerDeathPiece.tscn")
+
+@export_range(1, 3, 1) var phase := 1
 # RUNNING LEFT/RIGHT
 const MOVE_SPEED := 144 # Walking/running
 const MOVE_ACCELERATION := 1440 # Should take only a fraction of a second to hit max speed
@@ -46,7 +48,6 @@ var collision_shapes := []
 const PLAYER_PHASE_1_DEFAULT = preload("uid://ymdg1i1n4yv0")
 const PLAYER_PHASE_2_DEFAULT = preload("uid://c2bnto3vlfvqt")
 const PLAYER_PHASE_3_DEFAULT = preload("uid://5kinaad080xa")
-var current_phase := 1
 
 func _ready():
 	# so the player quickly falls to the ground if they spawned above it
@@ -62,10 +63,7 @@ func _unhandled_input(event):
 	elif event.is_action_pressed("test_cut_strings"):
 		unstringed = not unstringed
 		print("unstringed is ", unstringed)
-		current_phase += 1
-		if current_phase > 3:
-			current_phase = 1
-		set_phase(current_phase)
+
 	
 func _physics_process(delta):
 	if dead:
@@ -160,17 +158,7 @@ func _on_death():
 		piece.apply_central_impulse(Vector2.UP.rotated(randf_range(-0.6, 0.6)) * randf_range(250.0, 400.0))
 		piece.angular_velocity = randf_range(-12.0, 12.0)
 		piece.sprite.frame = i
-		piece.set_phase(current_phase)
-
-func set_phase(next_Jimmy_phase):
-	match next_Jimmy_phase:
-		1:
-			sprite.texture = PLAYER_PHASE_1_DEFAULT
-		2:
-			sprite.texture = PLAYER_PHASE_2_DEFAULT
-		3:
-			sprite.texture = PLAYER_PHASE_3_DEFAULT
-	call_deferred("_change_phase_collision_shape", next_Jimmy_phase)
+		piece.set_phase(phase)
 	
 func _change_phase_collision_shape(next_jimmy_phase):
 	for i in range(collision_shapes.size()):

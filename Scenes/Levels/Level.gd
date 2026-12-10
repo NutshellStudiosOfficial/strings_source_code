@@ -21,9 +21,7 @@ class_name Level
 
 # Called when the node enters the scene tree for the first time.
 
-func setup(player: Player):
-	if player_phase != 1:
-		player.set_phase(player_phase)
+func setup(_player: Player):
 	handle_blue_blocks(blue_blocks_on)
 	handle_orange_blocks(orange_blocks_on)
 
