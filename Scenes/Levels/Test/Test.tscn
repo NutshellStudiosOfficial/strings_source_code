@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=4 uid="uid://dvuypan53ym4a"]
+[gd_scene load_steps=16 format=4 uid="uid://dvuypan53ym4a"]
 
 [ext_resource type="TileSet" uid="uid://jr6c5xfohqq2" path="res://Scenes/Levels/Test/Test.tres" id="1_6rbyg"]
 [ext_resource type="Script" uid="uid://rkcddj80fsck" path="res://Scenes/Levels/Level.gd" id="1_xh3re"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cvgbumck0dw3e" path="res://Scenes/Entities/SwitchBlocks/ColoredBlockOrange.tscn" id="8_6x8ap"]
 [ext_resource type="PackedScene" uid="uid://cgbdwnxbc7a8p" path="res://Scenes/Levels/CameraBounds.tscn" id="9_70rbc"]
 [ext_resource type="PackedScene" uid="uid://yuww8o853ccc" path="res://Scenes/Entities/Scissors/Scissors.tscn" id="10_xg3fo"]
+[ext_resource type="PackedScene" uid="uid://mdfpv1tq88up" path="res://Scenes/Entities/Saw/Saw.tscn" id="12_1xuh4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xg3fo"]
 resource_local_to_scene = true
@@ -84,6 +85,9 @@ position = Vector2(296, -460)
 [node name="CollisionShape2D" parent="CameraBounds3" index="0"]
 position = Vector2(64, -536.5)
 shape = SubResource("RectangleShape2D_1xuh4")
+
+[node name="Saw" parent="." instance=ExtResource("12_1xuh4")]
+position = Vector2(-95, -77)
 
 [editable path="CameraBounds"]
 [editable path="CameraBounds2"]
