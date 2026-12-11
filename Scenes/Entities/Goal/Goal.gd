@@ -11,6 +11,5 @@ func _on_body_entered(_body):
 func _end_stage():
 	if not triggered and next_level:
 		triggered = true 
-		await Global.fade_in(Color.BLACK, 0.5)
-		Global.clear_fade()
+		await Global.fade_in()
 		Global.change_scene(next_level)

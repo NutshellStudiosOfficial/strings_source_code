@@ -23,7 +23,7 @@ config/icon="res://icon.svg"
 
 Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
 SoundManager="*res://Autoloads/SoundManager.tscn"
-Global="*res://Autoloads/Global.gd"
+Global="*res://Autoloads/Global.tscn"
 
 [dialogic]
 
@@ -44,8 +44,8 @@ variables={}
 
 [display]
 
-window/size/viewport_width=480
-window/size/viewport_height=640
+window/size/viewport_width=960
+window/size/viewport_height=540
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
 

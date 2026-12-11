@@ -168,9 +168,7 @@ func _on_death():
 		piece.sprite.frame = i
 		piece.set_phase(phase)
 	await get_tree().create_timer(0.7).timeout
-	await Global.fade_in(Color.BLACK, 0.5)
-	print("finished fading in")
-	Global.clear_fade()
+	await Global.fade_in()
 	Global.reload()
 	
 func _change_phase_collision_shape(next_jimmy_phase):

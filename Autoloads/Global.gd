@@ -1,5 +1,7 @@
 extends Node
 
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
 var PlayerPhase1 = preload("res://Scenes/Player/PlayerPhase1.tscn")
 var PlayerPhase2 = preload("res://Scenes/Player/PlayerPhase2.tscn")
 var PlayerPhase3 = preload("res://Scenes/Player/PlayerPhase3.tscn")
@@ -65,20 +67,24 @@ func set_camera_bounds(key: Variant, bounds: Rect2i, offset: Vector2):
 func remove_camera_bounds(key: Variant):
 	player.camera.remove_bounds(key)
 	
-func fade_in(color: Color, duration: float):
-	if _fade_tween and _fade_tween.is_valid():
-		_fade_tween.kill()
-	if fade_rect:
-		fade_rect.queue_free()
-	fade_rect = ColorRect.new()
-	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fade_rect.color = color
-	fade_rect.modulate.a = 0
-	ui_layer.add_child(fade_rect)
-	fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_fade_tween = create_tween()
-	_fade_tween.tween_property(fade_rect, "modulate:a", 1.0, duration)
-	await _fade_tween.finished
+func fade_in(is_white = false):
+	#if _fade_tween and _fade_tween.is_valid():
+		#_fade_tween.kill()
+	#if fade_rect:
+		#fade_rect.queue_free()
+	#fade_rect = ColorRect.new()
+	#fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	#fade_rect.color = color
+	#fade_rect.modulate.a = 0
+	#ui_layer.add_child(fade_rect)
+	#fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	#_fade_tween = create_tween()
+	#_fade_tween.tween_property(fade_rect, "modulate:a", 1.0, duration)
+	#await _fade_tween.finished
+	if is_white:
+		animation_player.play("fade_in_white")
+	else:
+		animation_player.play("fade_in")
 
 func fade_out(duration: float):
 	if not fade_rect:
@@ -98,4 +104,4 @@ func clear_fade():
 		_fade_tween.kill()
 
 func fade_in_white():
-	await fade_in(Color.WHITE, 1.6)
+	fade_in(true)
