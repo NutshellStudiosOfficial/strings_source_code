@@ -25,6 +25,7 @@ size = Vector2(786, 333)
 
 [node name="Test" type="Node2D"]
 script = ExtResource("1_xh3re")
+player_phase = 2
 blue_blocks_on = false
 orange_blocks_on = false
 

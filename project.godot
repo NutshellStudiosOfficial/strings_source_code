@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
+SoundManager="*res://Autoloads/SoundManager.tscn"
 Global="*res://Autoloads/Global.gd"
 
 [dialogic]

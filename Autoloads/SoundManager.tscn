@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://w7p22o6n8xkb"]
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_n5qj0"]
+
+[node name="SoundManager" type="Node"]
+
+[node name="MusicStreamer" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="SfxStreamer" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamPolyphonic_n5qj0")
+bus = &"Sfx"
