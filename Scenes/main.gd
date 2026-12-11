@@ -1,9 +1,9 @@
-extends Node2D
+extends Control
 
-@onready var control: Control = $Control
+@onready var vBox: VBoxContainer = $VBoxContainer
 
 func _on_start_pressed() -> void:
-	control.hide()
+	vBox.hide()
 	Dialogic.start("opening")
 	await Dialogic.timeline_ended
 	Global.change_scene("res://Scenes/Levels/Test/Test.tscn")

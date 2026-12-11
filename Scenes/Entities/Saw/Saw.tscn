@@ -13,7 +13,6 @@ monitoring = false
 script = ExtResource("1_4e536")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-rotation = 2.7471616
 texture = ExtResource("2_4e536")
 hframes = 2
 
