@@ -1,0 +1,313 @@
+[gd_scene load_steps=19 format=4 uid="uid://dkoj61qfnyibe"]
+
+[ext_resource type="Script" uid="uid://rkcddj80fsck" path="res://Scenes/Levels/Level.gd" id="1_i340j"]
+[ext_resource type="TileSet" uid="uid://bsfn5hxwvtwpn" path="res://Scenes/Levels/phase_1_tileset.tres" id="2_7g23n"]
+[ext_resource type="PackedScene" uid="uid://bofeg23xhsl5e" path="res://Scenes/Entities/SwitchBlocks/SwitchBlockBlue.tscn" id="3_4ak7y"]
+[ext_resource type="PackedScene" uid="uid://c0cv8yjg18qbl" path="res://Scenes/Entities/SwitchBlocks/ColoredBlockBlue.tscn" id="4_qegsk"]
+[ext_resource type="PackedScene" uid="uid://cgbdwnxbc7a8p" path="res://Scenes/Levels/CameraBounds.tscn" id="5_05d1e"]
+[ext_resource type="PackedScene" uid="uid://c7micbnx6ihti" path="res://Scenes/Entities/SwitchBlocks/SwitchBlockOrange.tscn" id="5_gk02b"]
+[ext_resource type="PackedScene" uid="uid://b4mt2751wdxnq" path="res://Scenes/Levels/PlayerSpawn.tscn" id="6_5s0gk"]
+[ext_resource type="PackedScene" uid="uid://cvgbumck0dw3e" path="res://Scenes/Entities/SwitchBlocks/ColoredBlockOrange.tscn" id="6_gyqou"]
+[ext_resource type="PackedScene" uid="uid://mdfpv1tq88up" path="res://Scenes/Entities/Saw/Saw.tscn" id="7_35f8h"]
+[ext_resource type="PackedScene" uid="uid://dg2x6gl7gp8fr" path="res://Scenes/Entities/Goal/Goal.tscn" id="10_gyqou"]
+
+[sub_resource type="GDScript" id="GDScript_7g23n"]
+resource_name = "sawchase-saws"
+script/source = "extends Node
+
+const SawNode = preload(\"res://Scenes/Entities/Saw/Saw.tscn\")
+@export var startx := -100
+@export var starty := 400
+@export var endx := 1400
+@export var stepx := 64.0
+@export var saw_speed := 64.0
+
+
+func _ready():
+	await get_tree().physics_frame
+	var path := Path2D.new()
+	get_parent().add_child(path)
+	path.curve = Curve2D.new()
+	path.curve.add_point(Vector2(startx, starty))
+	path.curve.add_point(Vector2(startx, -3000))
+	for i in range(startx, endx + 1, stepx):
+		var follow := PathFollow2D.new()
+		path.add_child(follow)
+		follow.v_offset = i + startx
+		var saw = SawNode.instantiate()
+		saw.speed = saw_speed
+		follow.add_child(saw)
+		
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5s0gk"]
+resource_local_to_scene = true
+size = Vector2(975, 656)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_35f8h"]
+resource_local_to_scene = true
+size = Vector2(515, 10110)
+
+[sub_resource type="Curve2D" id="Curve2D_5s0gk"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -204, -925, 0, 0, 0, 0, -48, -925)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_35f8h"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -18, -1121, 0, 0, 0, 0, -18, -949)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_gk02b"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -30, -1454, 0, 0, 0, 0, -30, -1250)
+}
+point_count = 2
+
+[sub_resource type="GDScript" id="GDScript_gk02b"]
+resource_name = "horizontal-saw-chase"
+script/source = "extends Node
+
+const SawNode = preload(\"res://Scenes/Entities/Saw/Saw.tscn\")
+@export var startx := -500
+@export var endx := 500
+@export var starty := -1000.0
+@export var saw_speed := 256.0
+@export var nexty := -1400.0
+@export var finaly := -2800.0
+
+@onready var timer := $Timer
+@onready var timer2 := $Timer2
+@onready var area : Area2D = $Area2D
+
+var triggered := false
+func _ready():
+	area.body_entered.connect(_spawn_saws) 
+	#area.disconnect(\"body_entered\", _spawn_saws)
+
+func _spawn_saws(_body):
+	if triggered:
+		return
+	triggered = true
+	await get_tree().physics_frame
+	var path := Path2D.new()
+	get_parent().add_child(path)
+	path.curve = Curve2D.new()
+	path.curve.add_point(Vector2(startx, starty))
+	path.curve.add_point(Vector2(endx, starty))
+	timer.wait_time = 0.10
+	var y := 0.0
+	var x := 160.0
+	var nodes = []
+	for i in range(22):
+		var follow := PathFollow2D.new()
+		nodes.append(follow)
+		path.add_child(follow)
+		follow.v_offset = y
+		follow.h_offset = -x
+		var saw = SawNode.instantiate()
+		saw.speed = saw_speed
+		follow.add_child(saw)
+		y -= 64
+		x -= 16
+		timer.start()
+		await timer.timeout
+	_delayed_clear(nodes)
+	y = nexty
+	x = 0.0
+	var nodes2 = []
+	for i in range(22):
+		var follow := PathFollow2D.new()
+		nodes2.append(follow)
+		path.add_child(follow)
+		follow.v_offset = y
+		follow.h_offset = -x
+		var saw = SawNode.instantiate()
+		saw.speed = saw_speed
+		saw.reverse = true
+		follow.progress_ratio = 1.0
+		follow.loop = false
+		follow.add_child(saw)
+		y -= 64
+		x += 16
+		timer.start()
+		await timer.timeout
+	_delayed_clear(nodes2)
+	y = finaly
+	x = 160
+	var x2 := -160.0
+	var nodes3 = []
+	for i in range(18):
+		var follow := PathFollow2D.new()
+		nodes3.append(follow)
+		path.add_child(follow)
+		follow.v_offset = y
+		follow.h_offset = -x
+		var saw = SawNode.instantiate()
+		saw.speed = saw_speed
+		follow.loop = false
+		follow.add_child(saw)
+		follow = PathFollow2D.new()
+		nodes3.append(follow)
+		path.add_child(follow)
+		follow.v_offset = y
+		follow.h_offset = -x2
+		saw = SawNode.instantiate()
+		saw.speed = saw_speed
+		saw.reverse = true
+		follow.progress_ratio = 1.0
+		follow.loop = false
+		follow.add_child(saw)
+		y -= 64
+		x -= 12
+		x2 += 12
+		timer.start()
+		await timer.timeout
+	_delayed_clear(nodes3)
+		
+
+func _delayed_clear(nodes):
+	timer2.start()
+	await timer2.timeout
+	for node in nodes:
+		node.queue_free()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gk02b"]
+size = Vector2(384, 106)
+
+[node name="SawChase" type="Node2D"]
+script = ExtResource("1_i340j")
+blue_blocks_on = false
+orange_blocks_on = false
+metadata/_custom_type_script = "uid://rkcddj80fsck"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD//wEAAAABAAAAAAAAAAEAAAABAAAAAAD+/wEAAAAAAAQAAAD+/wAAAAABAAEAAAD+////AAABAAEAAAD+//7/AAABAAEAAAD+//3/AAACAAAAAAABAAEAAAACAAQAAAABAAAAAAABAAEAAAABAP//AAABAAEAAAABAP7/AAABAAEAAAABAP3/AAAAAAAAAAD9//3/AAABAAAAAAD8//3/AAAAAAQAAAACAP3/AAABAAAAAAADAP3/AAACAAQAAAADAPz/AAAAAAEAAAADAPv/AAAAAAEAAAADAPr/AAAAAAEAAAD///n/AAAAAAEAAAAAAPn/AAACAAEAAAD8//r/AAACAAEAAAD8//v/AAACAAEAAAD8//z/AAACAAEAAAADAPn/AAAAAAEAAAADAPj/AAAAAAEAAAADAPf/AAAAAAEAAAADAPb/AAAAAAEAAAD9//z/AAADAAIAAAACAPz/AAADAAIAAAD///j/AAAAAAEAAAD///f/AAAAAAAAAAD+//j/AAADAAIAAGD8//n/AAACAAEAAAD8//j/AAACAAEAAAD8//f/AAACAAEAAAAAAPj/AAACAAEAAAAAAPf/AAACAAAAAAABAPj/AAADAAIAAFD8//b/AAACAAEAAAD8//X/AAACAAEAAAD8//T/AAAAAAQAAAD9//T/AAABAAAAAAD+//T/AAACAAAAAAABAPT/AAAAAAEAAAACAPT/AAABAAEAAAADAPT/AAABAAEAAAADAPX/AAAAAAEAAAD///H/AAAAAAAAAAAAAPH/AAABAAAAAAABAPP/AAAAAAEAAAABAPL/AAAAAAEAAAABAPH/AAABAAAAAAD8/+7/AAABAAEAAAD8/+//AAACAAEAAAD8//D/AAACAAEAAAD8//H/AAACAAEAAAD8//L/AAACAAEAAAD8//P/AAACAAEAAAD9/+7/AAABAAEAAAD+/+7/AAABAAEAAAD//+7/AAABAAEAAAACAPH/AAABAAAAAAACAPL/AAABAAEAAAACAPP/AAABAAEAAAADAPP/AAABAAEAAAADAPL/AAABAAEAAAADAPH/AAACAAQAAAADAO7/AAAAAAEAAAD8/+3/AAACAAEAAAD8/8H/AAACAAEAAAD8/8L/AAACAAEAAAD8/8P/AAACAAEAAAD8/8T/AAACAAEAAAD8/8X/AAACAAEAAAD8/8b/AAACAAEAAAD8/8f/AAACAAEAAAD8/8j/AAACAAEAAAD8/8n/AAACAAEAAAD8/8r/AAACAAEAAAD8/8v/AAACAAEAAAD8/8z/AAACAAEAAAD8/83/AAACAAEAAAD8/87/AAACAAEAAAD8/8//AAACAAEAAAD8/9D/AAACAAEAAAD8/9H/AAACAAEAAAD8/9L/AAACAAEAAAD8/9P/AAACAAEAAAD8/9T/AAACAAEAAAD8/9X/AAACAAEAAAD8/9b/AAACAAEAAAD8/9f/AAACAAEAAAD8/9j/AAACAAEAAAD8/9n/AAACAAEAAAD8/9r/AAACAAEAAAD8/9v/AAACAAEAAAD8/9z/AAACAAEAAAD8/93/AAACAAEAAAD8/97/AAACAAEAAAD8/9//AAACAAEAAAD8/+D/AAACAAEAAAD8/+H/AAACAAEAAAD8/+L/AAACAAEAAAD8/+P/AAACAAEAAAD8/+T/AAACAAEAAAD8/+X/AAACAAEAAAD8/+b/AAACAAEAAAD8/+f/AAACAAEAAAD8/+j/AAACAAEAAAD8/+n/AAACAAEAAAD8/+r/AAACAAEAAAD8/+v/AAACAAEAAAD8/+z/AAACAAEAAAADAOj/AAAAAAEAAAADAOf/AAAAAAEAAAADAOb/AAAAAAEAAAADAOX/AAAAAAEAAAADAOT/AAAAAAEAAAADAOP/AAAAAAEAAAADAOL/AAAAAAEAAAADAOH/AAAAAAEAAAADAOD/AAAAAAEAAAADAN//AAAAAAEAAAADAN7/AAAAAAEAAAADAN3/AAAAAAEAAAADANz/AAAAAAEAAAADANv/AAAAAAEAAAADANr/AAAAAAEAAAADANn/AAAAAAEAAAADANj/AAAAAAEAAAADANf/AAAAAAEAAAADANb/AAAAAAEAAAADANX/AAAAAAEAAAADANT/AAAAAAEAAAADANP/AAAAAAEAAAADANL/AAAAAAEAAAADANH/AAAAAAEAAAADAND/AAAAAAEAAAADAM//AAAAAAEAAAADAM7/AAAAAAEAAAADAM3/AAAAAAEAAAADAMz/AAAAAAEAAAADAMv/AAAAAAEAAAADAMr/AAAAAAEAAAADAMn/AAAAAAEAAAADAMj/AAAAAAEAAAADAMf/AAAAAAEAAAADAMb/AAAAAAEAAAADAMX/AAAAAAEAAAADAMT/AAAAAAEAAAADAMP/AAAAAAEAAAADAML/AAAAAAEAAAADAMH/AAAAAAEAAAADAOn/AAAAAAEAAAADAOr/AAAAAAEAAAADAOv/AAAAAAEAAAADAOz/AAAAAAEAAAADAO3/AAAAAAEAAAAAAO7/AAACAAEAAAADAO//AAAAAAEAAAADAPD/AAAAAAEAAAAAAO3/AAADAAIAAAD//+3/AAADAAIAAAD+/+3/AAADAAIAAAD9/+3/AAADAAIAAAACAPD/AAADAAIAAGACAO//AAADAAIAAGACAO7/AAADAAIAAGACAO3/AAADAAIAAGACAOz/AAADAAIAAGACAOv/AAADAAIAAGACAOr/AAADAAIAAGAAAOj/AAACAAAAAAD//+j/AAAAAAAAAAAAAOn/AAADAAIAADD//+n/AAADAAIAADD8/8D/AAACAAEAAAD8/7//AAACAAEAAAD8/77/AAACAAEAAAD8/73/AAACAAEAAAD8/7z/AAACAAEAAAD8/7v/AAACAAEAAAD8/7r/AAACAAEAAAD8/7n/AAACAAEAAAD8/7j/AAACAAEAAAD8/7f/AAACAAEAAAD8/7b/AAACAAEAAAD8/7X/AAACAAEAAAD8/7T/AAACAAEAAAD8/7P/AAACAAEAAAD8/7L/AAACAAEAAAD8/7H/AAACAAEAAAD8/7D/AAACAAEAAAD8/6//AAACAAEAAAD8/67/AAACAAEAAAD8/63/AAACAAEAAAD8/6z/AAACAAEAAAD8/6v/AAACAAEAAAD8/6r/AAACAAEAAAD8/6n/AAACAAEAAAD8/6j/AAACAAEAAAD8/6f/AAACAAEAAAD8/6b/AAACAAEAAAD8/6X/AAACAAEAAAD8/6T/AAACAAEAAAD8/6P/AAACAAEAAAD8/6L/AAACAAEAAAD8/6H/AAACAAEAAAADAMD/AAAAAAEAAAADAL//AAAAAAEAAAADAL7/AAAAAAEAAAADAL3/AAAAAAEAAAADALz/AAAAAAEAAAADALv/AAAAAAEAAAADALr/AAAAAAEAAAADALn/AAAAAAEAAAADALj/AAAAAAEAAAADALf/AAAAAAEAAAADALb/AAAAAAEAAAADALX/AAAAAAEAAAADALT/AAAAAAEAAAADALP/AAAAAAEAAAADALL/AAAAAAEAAAADALH/AAAAAAEAAAADALD/AAAAAAEAAAADAK//AAAAAAEAAAADAK7/AAAAAAEAAAADAK3/AAAAAAEAAAADAKz/AAAAAAEAAAADAKv/AAAAAAEAAAADAKr/AAAAAAEAAAADAKn/AAAAAAEAAAADAKj/AAAAAAEAAAADAKf/AAAAAAEAAAADAKb/AAAAAAEAAAADAKX/AAAAAAEAAAADAKT/AAAAAAEAAAADAKP/AAAAAAEAAAADAKL/AAAAAAEAAAADAKH/AAAAAAEAAAD+/53/AAACAAEAAAABAJ3/AAAAAAEAAAABAJz/AAAAAAEAAAABAJv/AAAAAAEAAAABAJr/AAAAAAEAAAABAJn/AAAAAAEAAAABAJj/AAAAAAEAAAD9/6H/AAABAAEAAAD+/6H/AAACAAEAAAD+/6D/AAACAAEAAAD+/5//AAACAAEAAAD+/57/AAACAAEAAAD+/5z/AAACAAEAAAD+/5v/AAACAAEAAAD+/5r/AAACAAEAAAD+/5n/AAACAAEAAAD+/5j/AAACAAEAAAACAKH/AAABAAEAAAABAKH/AAAAAAEAAAABAKD/AAAAAAEAAAABAJ//AAAAAAEAAAABAJ7/AAAAAAEAAAD+/5f/AAACAAEAAAD+/5b/AAACAAEAAAD+/5X/AAACAAEAAAD+/5T/AAACAAEAAAD+/5P/AAACAAEAAAD+/5L/AAACAAEAAAD+/5H/AAACAAEAAAABAJf/AAAAAAEAAAABAJb/AAAAAAEAAAABAJX/AAAAAAEAAAABAJT/AAAAAAEAAAABAJP/AAAAAAEAAAABAJL/AAAAAAEAAAABAJH/AAAAAAEAAAD+/5D/AAACAAEAAAD+/4//AAACAAEAAAD+/47/AAACAAEAAAD+/43/AAACAAEAAAABAJD/AAAAAAEAAAABAI//AAAAAAEAAAABAI7/AAAAAAEAAAABAI3/AAAAAAEAAAABAIz/AAAAAAEAAAABAIv/AAAAAAEAAAD+/4z/AAACAAEAAAD+/4v/AAACAAEAAAD+/4r/AAACAAEAAAD+/4n/AAACAAEAAAABAIr/AAAAAAEAAAABAIn/AAAAAAEAAAA=")
+tile_set = ExtResource("2_7g23n")
+
+[node name="SawChase" type="Node" parent="."]
+script = SubResource("GDScript_7g23n")
+saw_speed = 256.0
+
+[node name="ColoredBlocks" type="Node2D" parent="."]
+
+[node name="SwitchBlockBlue" parent="ColoredBlocks" instance=ExtResource("3_4ak7y")]
+position = Vector2(-35, -351)
+
+[node name="SwitchBlockBlue2" parent="ColoredBlocks" instance=ExtResource("3_4ak7y")]
+position = Vector2(31, -351)
+
+[node name="ColoredBlockBlue" parent="ColoredBlocks" instance=ExtResource("4_qegsk")]
+position = Vector2(-31, -160)
+collision_layer = 0
+
+[node name="ColoredBlockBlue2" parent="ColoredBlocks" instance=ExtResource("4_qegsk")]
+position = Vector2(32, -160)
+collision_layer = 0
+
+[node name="SwitchBlockOrange" parent="ColoredBlocks" instance=ExtResource("5_gk02b")]
+position = Vector2(96, -1442)
+
+[node name="ColoredBlockOrange" parent="ColoredBlocks" instance=ExtResource("6_gyqou")]
+position = Vector2(25, -1243)
+collision_layer = 0
+
+[node name="ColoredBlockOrange2" parent="ColoredBlocks" instance=ExtResource("6_gyqou")]
+position = Vector2(-40, -1242)
+collision_layer = 0
+
+[node name="ColoredBlockOrange3" parent="ColoredBlocks" instance=ExtResource("6_gyqou")]
+position = Vector2(-106, -1242)
+collision_layer = 0
+
+[node name="CameraBounds" type="Node2D" parent="."]
+visible = false
+
+[node name="CameraBounds" parent="CameraBounds" instance=ExtResource("5_05d1e")]
+visible = false
+
+[node name="CollisionShape2D" parent="CameraBounds/CameraBounds" index="0"]
+position = Vector2(6.5, 320)
+shape = SubResource("RectangleShape2D_5s0gk")
+
+[node name="CameraBounds2" parent="CameraBounds" instance=ExtResource("5_05d1e")]
+position = Vector2(2, -403)
+offset = Vector2(0, -80)
+
+[node name="CollisionShape2D" parent="CameraBounds/CameraBounds2" index="0"]
+position = Vector2(-5.5, -4761)
+shape = SubResource("RectangleShape2D_35f8h")
+
+[node name="PlayerSpawn" parent="." instance=ExtResource("6_5s0gk")]
+position = Vector2(1, 7)
+
+[node name="Saws" type="Node2D" parent="."]
+
+[node name="Path2D" type="Path2D" parent="Saws"]
+curve = SubResource("Curve2D_5s0gk")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Saws/Path2D"]
+position = Vector2(-204, -925)
+loop = false
+
+[node name="Saw" parent="Saws/Path2D/PathFollow2D" instance=ExtResource("7_35f8h")]
+speed = 128.0
+
+[node name="Path2D2" type="Path2D" parent="Saws"]
+curve = SubResource("Curve2D_35f8h")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Saws/Path2D2"]
+position = Vector2(-18, -1035)
+rotation = 1.5707964
+progress = 86.0
+loop = false
+
+[node name="Saw" parent="Saws/Path2D2/PathFollow2D" instance=ExtResource("7_35f8h")]
+speed = 128.0
+
+[node name="Path2D3" type="Path2D" parent="Saws"]
+curve = SubResource("Curve2D_gk02b")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Saws/Path2D3"]
+position = Vector2(-30, -1454)
+rotation = 1.5707964
+loop = false
+
+[node name="Saw" parent="Saws/Path2D3/PathFollow2D" instance=ExtResource("7_35f8h")]
+speed = 128.0
+
+[node name="HorizontalSawChase" type="Node2D" parent="."]
+script = SubResource("GDScript_gk02b")
+starty = -2300.0
+saw_speed = 360.0
+nexty = -1140.0
+finaly = -2600.0
+
+[node name="Area2D" type="Area2D" parent="HorizontalSawChase"]
+position = Vector2(-6, -2057)
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HorizontalSawChase/Area2D"]
+position = Vector2(4, 72)
+shape = SubResource("RectangleShape2D_gk02b")
+
+[node name="Timer" type="Timer" parent="HorizontalSawChase"]
+process_callback = 0
+one_shot = true
+
+[node name="Timer2" type="Timer" parent="HorizontalSawChase"]
+process_callback = 0
+wait_time = 3.0
+one_shot = true
+
+[node name="Goal" parent="." instance=ExtResource("10_gyqou")]
+position = Vector2(1, -6500)
+next_level = "uid://hgfx8q55fx6g"
+
+[editable path="CameraBounds/CameraBounds"]
+[editable path="CameraBounds/CameraBounds2"]
