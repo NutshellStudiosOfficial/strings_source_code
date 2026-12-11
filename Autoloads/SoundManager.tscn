@@ -1,8 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://w7p22o6n8xkb"]
+[gd_scene load_steps=3 format=3 uid="uid://w7p22o6n8xkb"]
+
+[ext_resource type="Script" uid="uid://w0q8fjmfmyv3" path="res://Autoloads/sound_manager.gd" id="1_8h2xu"]
 
 [sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_n5qj0"]
 
-[node name="SoundManager" type="Node"]
+[node name="SoundManager" type="Node" node_paths=PackedStringArray("_music_streamer", "_sfx_streamer")]
+script = ExtResource("1_8h2xu")
+_music_streamer = NodePath("MusicStreamer")
+_sfx_streamer = NodePath("SfxStreamer")
 
 [node name="MusicStreamer" type="AudioStreamPlayer" parent="."]
 bus = &"Music"

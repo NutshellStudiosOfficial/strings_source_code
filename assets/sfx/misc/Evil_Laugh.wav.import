@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://ba0ggwflk0ud0"
-path="res://.godot/imported/Evil_Laugh.wav-3433ac0b709191fc4102af6b75ae8f7c.sample"
+path="res://.godot/imported/Evil_Laugh.wav-9a4ee80a576c5287f0ca17fd36f58e11.sample"
 
 [deps]
 
-source_file="res://assets/Audio/Enviroment/Evil_Laugh.wav"
-dest_files=["res://.godot/imported/Evil_Laugh.wav-3433ac0b709191fc4102af6b75ae8f7c.sample"]
+source_file="res://assets/sfx/misc/Evil_Laugh.wav"
+dest_files=["res://.godot/imported/Evil_Laugh.wav-9a4ee80a576c5287f0ca17fd36f58e11.sample"]
 
 [params]
 
