@@ -12,7 +12,7 @@ class_name Level
 		handle_blue_blocks(value)
 		
 @export var orange_blocks_on := true:
-	set(value):
+	set(value): 
 		if orange_blocks_on == value:
 			return
 		orange_blocks_on = value
