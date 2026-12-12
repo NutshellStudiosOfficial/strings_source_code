@@ -85,6 +85,7 @@ func fade_in(is_white = false):
 		animation_player.play("fade_in_white")
 	else:
 		animation_player.play("fade_in")
+	await animation_player.animation_finished
 
 func fade_out(duration: float):
 	if not fade_rect:
