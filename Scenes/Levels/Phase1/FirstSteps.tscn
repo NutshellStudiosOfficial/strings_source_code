@@ -185,11 +185,11 @@ size = Vector2(1074, 870)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jfcpv"]
 resource_local_to_scene = true
-size = Vector2(1638, 784)
+size = Vector2(1577, 739)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i7hde"]
 resource_local_to_scene = true
-size = Vector2(893, 784)
+size = Vector2(893, 739)
 
 [node name="FirstSteps" type="Node2D"]
 script = ExtResource("1_quf5w")
@@ -271,13 +271,13 @@ shape = SubResource("RectangleShape2D_3xomp")
 [node name="CameraBounds2" parent="CameraBounds" instance=ExtResource("6_jfcpv")]
 
 [node name="CollisionShape2D" parent="CameraBounds/CameraBounds2" index="0"]
-position = Vector2(1122, -408)
+position = Vector2(1152.5, -430.5)
 shape = SubResource("RectangleShape2D_jfcpv")
 
 [node name="CameraBounds3" parent="CameraBounds" instance=ExtResource("6_jfcpv")]
 
 [node name="CollisionShape2D" parent="CameraBounds/CameraBounds3" index="0"]
-position = Vector2(2276.5, -408)
+position = Vector2(2276.5, -430.5)
 shape = SubResource("RectangleShape2D_i7hde")
 
 [node name="Goal" parent="." instance=ExtResource("6_ocnui")]

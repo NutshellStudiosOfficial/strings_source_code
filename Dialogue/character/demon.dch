@@ -22,8 +22,8 @@
 "suffix": ""
 },
 &"default_portrait": "default",
-&"description": "Death.",
-&"display_name": "Salesman",
+&"description": "I am Death.",
+&"display_name": "Heath the Salesman",
 &"mirror": false,
 &"nicknames": [""],
 &"offset": Vector2(0, 0),
