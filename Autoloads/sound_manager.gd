@@ -40,8 +40,8 @@ var _sfx: Dictionary = {
 	"block_hit" = preload("res://assets/sfx/misc/block_hit.wav"),
 	"block_on" = preload("res://assets/sfx/misc/block_on.wav"),
 	"block_off" = preload("res://assets/sfx/misc/block_off.wav"),
-	"SFX_BLOCK_ACTIVATED" = preload("res://assets/sfx/misc/Block_Activated.wav"),
-	"SFX_BLOCK_DEACTIVATED" = preload("res://assets/sfx/misc/Block_Deactivated.wav") 
+	"SFX_BLOCK_ACTIVATED" = preload("res://assets/sfx/misc/block_activated.wav"),
+	"SFX_BLOCK_DEACTIVATED" = preload("res://assets/sfx/misc/block_deactivated.wav") 
 }
  
 var _music: Dictionary = {
