@@ -51,6 +51,8 @@ const PLAYER_PHASE_1_DEFAULT = preload("uid://ymdg1i1n4yv0")
 const PLAYER_PHASE_2_DEFAULT = preload("uid://c2bnto3vlfvqt")
 const PLAYER_PHASE_3_DEFAULT = preload("uid://5kinaad080xa")
 
+var switch_scene_on_death: Variant = null
+
 func _ready():
 	# so the player quickly falls to the ground if they spawned above it
 	velocity.y = 1000
@@ -174,7 +176,7 @@ func _on_death():
 		piece.sprite.frame = i
 		piece.set_phase(phase)
 	await get_tree().create_timer(0.7).timeout
-	await Global.fade_in(false, true)
+	await Global.fade_in(false, true, switch_scene_on_death)
 
 func _play_player_fall_sfx():
 	SoundManager.play_sfx(SoundManager.SFX_PLAYER_FALL)

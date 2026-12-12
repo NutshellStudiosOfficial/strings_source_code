@@ -216,7 +216,7 @@ _data = {
 script = ExtResource("1_t2fyo")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
-layer = 100
+layer = 0
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
 self_modulate = Color(1, 1, 1, 0)
