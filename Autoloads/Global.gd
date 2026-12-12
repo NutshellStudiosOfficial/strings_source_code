@@ -8,10 +8,8 @@ var PlayerPhase3 = preload("res://Scenes/Player/PlayerPhase3.tscn")
 var player : Player
 
 var ui_layer : CanvasLayer
+var next_level
 
-# fade in and out
-var fade_rect : ColorRect 
-var _fade_tween : Tween
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	ui_layer = CanvasLayer.new()
@@ -45,13 +43,18 @@ func _load():
 		scene.setup(player)
 
 func change_scene(path: String):
-	var err := get_tree().change_scene_to_file(path)
-	if err != OK:
-		push_warning("Scene change failed with path: %s" % path)
-	while get_tree().current_scene == null:
-		await get_tree().process_frame
-	_load()
-
+	if path == "" and next_level != null:
+		get_tree().change_scene_to_file(next_level)
+		while get_tree().current_scene == null:
+			await get_tree().process_frame
+		_load()
+	else:
+		var err := get_tree().change_scene_to_file(path)
+		if err != OK:
+			push_warning("Scene change failed with path: %s" % path)
+		while get_tree().current_scene == null:
+			await get_tree().process_frame
+		_load()
 
 func reload():
 	if get_tree().current_scene == null:
@@ -67,42 +70,19 @@ func set_camera_bounds(key: Variant, bounds: Rect2i, offset: Vector2):
 func remove_camera_bounds(key: Variant):
 	player.camera.remove_bounds(key)
 	
-func fade_in(is_white = false):
-	#if _fade_tween and _fade_tween.is_valid():
-		#_fade_tween.kill()
-	#if fade_rect:
-		#fade_rect.queue_free()
-	#fade_rect = ColorRect.new()
-	#fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	#fade_rect.color = color
-	#fade_rect.modulate.a = 0
-	#ui_layer.add_child(fade_rect)
-	#fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	#_fade_tween = create_tween()
-	#_fade_tween.tween_property(fade_rect, "modulate:a", 1.0, duration)
-	#await _fade_tween.finished
-	if is_white:
-		animation_player.play("fade_in_white")
+func fade_in(is_white = false, died = false, given_next_level = null):
+	if died:
+		animation_player.play("fade_in_died")	
 	else:
-		animation_player.play("fade_in")
+		if is_white:
+			animation_player.play("fade_in_white")
+		else:
+			if given_next_level != null:
+				next_level = given_next_level
+				animation_player.play("fade_in_next_level")
+			else:
+				animation_player.play("fade_in")
 	await animation_player.animation_finished
-
-func fade_out(duration: float):
-	if not fade_rect:
-		push_error("Tried to fade out without a fade in")
-		return
-	if _fade_tween and _fade_tween.is_valid():
-		_fade_tween.kill()
-	_fade_tween = create_tween()
-	_fade_tween.tween_property(fade_rect, "modulate:a", 0.0, duration)
-	await _fade_tween.finished
-	fade_rect.queue_free()
-
-func clear_fade():
-	if fade_rect:
-		fade_rect.queue_free()
-	if _fade_tween and _fade_tween.is_valid():
-		_fade_tween.kill()
 
 func fade_in_white():
 	fade_in(true)

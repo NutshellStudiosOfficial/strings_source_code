@@ -19,6 +19,7 @@ func _ready():
 		add_to_group("orange_switch_blocks")
 
 func trigger():
+	SoundManager.play_sfx(SoundManager.SFX_BLOCK_HIT)
 	if (active_tween and active_tween.is_running()) or get_tree().get_first_node_in_group("switch_block_activating") != null:
 		return
 	add_to_group("switch_block_activating")
@@ -32,14 +33,18 @@ func trigger():
 	activated = not activated
 	if color == SwitchBlockColor.BLUE:
 		if activated:
+			SoundManager.play_sfx(SoundManager.SFX_BLOCK_ON)
 			get_tree().call_group("blue_blocks", "activate")
 		else:
+			SoundManager.play_sfx(SoundManager.SFX_BLOCK_OFF)
 			get_tree().call_group("blue_blocks", "deactivate")
 		get_tree().call_group("blue_switch_blocks", "set_active", activated)
 	else:
 		if activated:
+			SoundManager.play_sfx(SoundManager.SFX_BLOCK_ON)
 			get_tree().call_group("orange_blocks", "activate")
 		else:
+			SoundManager.play_sfx(SoundManager.SFX_BLOCK_OFF)
 			get_tree().call_group("orange_blocks", "deactivate")
 		get_tree().call_group("orange_switch_blocks", "set_active", activated)
 

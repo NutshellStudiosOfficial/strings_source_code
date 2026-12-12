@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dgw04ao06ekfj"
-path="res://.godot/imported/Puppet_falling.wav-b6baa50be1b4b1943f2d9b1bc829a476.sample"
+path="res://.godot/imported/player_fall.wav-891396ba3ed6df5ec49052cf07cb9c9e.sample"
 
 [deps]
 
-source_file="res://assets/sfx/player/Puppet_falling.wav"
-dest_files=["res://.godot/imported/Puppet_falling.wav-b6baa50be1b4b1943f2d9b1bc829a476.sample"]
+source_file="res://assets/sfx/player/player_fall.wav"
+dest_files=["res://.godot/imported/player_fall.wav-891396ba3ed6df5ec49052cf07cb9c9e.sample"]
 
 [params]
 

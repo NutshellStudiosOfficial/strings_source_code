@@ -43,6 +43,7 @@ var current_animation := ""
 @onready var strings_animation_player: AnimationPlayer = $StringsAnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var strings: Node2D = $Strings
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 
 var collision_shapes := []
 
@@ -61,6 +62,7 @@ func _unhandled_input(event):
 	if event.is_action_pressed("jump") and not is_jumping and air_time <= COYOTE_TIME:
 		velocity.y = -JUMP_SPEED
 		is_jumping = true
+		SoundManager.play_sfx(SoundManager.SFX_PLAYER_RISE, audio_stream_player)
 	elif event.is_action_pressed("test_cut_strings"):
 		unstringed = not unstringed
 		print("unstringed is ", unstringed)
@@ -70,6 +72,8 @@ func _physics_process(delta):
 	if dead:
 		return
 	if is_on_floor() and velocity.y >= 0.0:
+		if is_jumping:
+			audio_stream_player.stop()
 		is_jumping = false
 		has_hit_ceiling = false
 		air_time = 0.0
@@ -138,10 +142,10 @@ func _update_animation() -> void:
 		animation_player.play(next_animation)
 
 func cut_strings() -> float:
+	SoundManager.play_sfx(SoundManager.SFX_STRINGS_CUT)
 	strings_animation_player.play("cut")
 	unstringed = true
 	time_until_strings_reattach = TIME_UNTIL_STRINGS_REATTACH
-	print("strings cut")
 	return TIME_UNTIL_STRINGS_REATTACH
 
 func _on_inner_hitbox_body_entered(_body):
@@ -155,6 +159,8 @@ func _on_inner_hitbox_area_entered(_area):
 
 
 func _on_death():
+	SoundManager.play_sfx(SoundManager.SFX_PLAYER_DIE, audio_stream_player)
+	SoundManager.play_sfx(SoundManager.SFX_EVIL_LAUGH)
 	dead = true
 	collision_layer = 0
 	collision_mask = 0
@@ -168,9 +174,11 @@ func _on_death():
 		piece.sprite.frame = i
 		piece.set_phase(phase)
 	await get_tree().create_timer(0.7).timeout
-	await Global.fade_in()
-	Global.reload()
-	
+	await Global.fade_in(false, true)
+
+func _play_player_fall_sfx():
+	SoundManager.play_sfx(SoundManager.SFX_PLAYER_FALL)
+
 func _change_phase_collision_shape(next_jimmy_phase):
 	for i in range(collision_shapes.size()):
 		if next_jimmy_phase - 1 == i:

@@ -821,6 +821,20 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(2.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_play_player_fall_sfx"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4wape"]
 _data = {
@@ -932,11 +946,11 @@ visible = false
 position = Vector2(1, -1)
 shape = SubResource("RectangleShape2D_h54ih")
 
-
-[connection signal="area_entered" from="InnerHitbox" to="." method="_on_inner_hitbox_area_entered"]
-
 [node name="Scissors" parent="." instance=ExtResource("4_ude3g")]
 visible = false
 position = Vector2(342, -108)
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+
+[connection signal="area_entered" from="InnerHitbox" to="." method="_on_inner_hitbox_area_entered"]
 [connection signal="body_entered" from="InnerHitbox" to="." method="_on_inner_hitbox_body_entered"]

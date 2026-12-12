@@ -19,7 +19,13 @@ class_name Level
 		handle_orange_blocks(value)
 		
 
-# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	if player_phase == 1:
+		SoundManager.play_music(SoundManager.MUSIC_PHASE_1)
+	elif player_phase == 2:
+		SoundManager.play_music(SoundManager.MUSIC_PHASE_2)
+	else:
+		SoundManager.play_music(SoundManager.MUSIC_PHASE_3)
 
 func setup(_player: Player):
 	handle_blue_blocks(blue_blocks_on)
@@ -31,13 +37,17 @@ func handle_blue_blocks(on: bool):
 		return
 	if on:
 		get_tree().call_group("blue_blocks", "activate")
+		get_tree().call_group("blue_switch_blocks", "set_active", true)
 	else:
 		get_tree().call_group("blue_blocks", "deactivate")
+		get_tree().call_group("blue_switch_blocks", "set_active", false)
 		
 func handle_orange_blocks(on: bool):
 	if not is_inside_tree():
 		return
 	if on:
 		get_tree().call_group("orange_blocks", "activate")
+		get_tree().call_group("orange_switch_blocks", "set_active", true)
 	else:
 		get_tree().call_group("orange_blocks", "deactivate")
+		get_tree().call_group("orange_switch_blocks", "set_active", false)
