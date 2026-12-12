@@ -1,19 +1,62 @@
-[gd_scene load_steps=4 format=3 uid="uid://dg2x6gl7gp8fr"]
+[gd_scene load_steps=7 format=3 uid="uid://dg2x6gl7gp8fr"]
 
-[ext_resource type="Texture2D" uid="uid://gefnwg57ir0e" path="res://Scenes/Entities/Goal/Goal.png" id="1_d2x3d"]
 [ext_resource type="Script" uid="uid://ms20of0o7qw8" path="res://Scenes/Entities/Goal/Goal.gd" id="1_eg34o"]
+[ext_resource type="Texture2D" uid="uid://b8o7movy8x6wo" path="res://assets/sprites/misc/goal.png" id="2_eg34o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d2x3d"]
 size = Vector2(32, 32)
+
+[sub_resource type="Animation" id="Animation_eg34o"]
+resource_name = "default"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.283185307179586]
+}
+
+[sub_resource type="Animation" id="Animation_tbxwp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hi5bu"]
+_data = {
+&"RESET": SubResource("Animation_tbxwp"),
+&"default": SubResource("Animation_eg34o")
+}
 
 [node name="Goal" type="Area2D"]
 monitorable = false
 script = ExtResource("1_eg34o")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("1_d2x3d")
+texture = ExtResource("2_eg34o")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_d2x3d")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_hi5bu")
+}
+autoplay = "default"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,4 +1,7 @@
-join demon center [animation="Slide In Down"]
-demon: Poor little Jimmy, submit at my feet forever...
-demon: Dance on the strings in my hand. Hahahaha
+demon: For years, I have heard your pleads to be freed, to fly to where you belong.
+join demon center [animation="Fade In"]
+demon: Now I have come to answer you Jimmy.
+demon: I give many things, any object that can satisfy one's desires.
+demon: Thus, I give to you a pair of scissors. Cut yourself free, and eventually, you will lose your strings.
+demon (laughing): Become the one you were meant to be!
 leave demon [animation="Fade Out"]

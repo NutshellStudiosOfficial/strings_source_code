@@ -1,9 +1,9 @@
 extends Control
 
-@onready var vBox: VBoxContainer = $VBoxContainer
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 func _on_start_pressed() -> void:
-	vBox.hide()
+	animation_player.play("default")
 	Dialogic.start("opening")
 	await Dialogic.timeline_ended
 	Global.change_scene("res://Scenes/Levels/Test/Test.tscn")
