@@ -20,6 +20,8 @@ class_name Level
 		
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
 	if player_phase == 1:
 		SoundManager.play_music(SoundManager.MUSIC_PHASE_1)
 	elif player_phase == 2:
