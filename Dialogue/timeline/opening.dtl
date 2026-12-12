@@ -1,5 +1,5 @@
 demon: For years, I have heard your pleads to be freed, to fly to where you belong.
-join demon center [animation="Fade In"]
+join demon center [animation="Fade In" wait="true"]
 demon: Now I have come to answer you Jimmy.
 demon: I give many things, any object that can satisfy one's desires.
 demon: Thus, I give to you a pair of scissors. Cut yourself free, and eventually, you will lose your strings.

@@ -28,9 +28,12 @@ Global="*res://Autoloads/Global.tscn"
 [dialogic]
 
 directories/dch_directory={
+"death": "res://Dialogue/character/death.dch",
 "demon": "res://Dialogue/character/demon.dch"
 }
 directories/dtl_directory={
+"ending": "res://Dialogue/timeline/ending.dtl",
+"final_message": "res://Dialogue/timeline/final_message.dtl",
 "opening": "res://Dialogue/timeline/opening.dtl"
 }
 layout/style_directory={

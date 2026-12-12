@@ -372,7 +372,7 @@ tile_set = ExtResource("2_2lm12")
 script = SubResource("GDScript_7g23n")
 startx = -362
 starty = 300
-saw_speed = 220.0
+saw_speed = 230.0
 
 [node name="ColoredBlocks" type="Node2D" parent="."]
 

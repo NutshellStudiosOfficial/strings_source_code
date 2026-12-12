@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bswimw43yxy2c"
-path="res://.godot/imported/TestDeath.png-314e6043f45183bce51510ecd3a20099.ctex"
+uid="uid://xrjfi0t4wi1"
+path="res://.godot/imported/logo.png-8cdbfa85b73bbc192fadf705082b69a0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/Entities/TestDeath/TestDeath.png"
-dest_files=["res://.godot/imported/TestDeath.png-314e6043f45183bce51510ecd3a20099.ctex"]
+source_file="res://assets/sprites/misc/logo.png"
+dest_files=["res://.godot/imported/logo.png-8cdbfa85b73bbc192fadf705082b69a0.ctex"]
 
 [params]
 

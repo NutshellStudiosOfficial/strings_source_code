@@ -951,6 +951,7 @@ visible = false
 position = Vector2(342, -108)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"Sfx"
 
 [connection signal="area_entered" from="InnerHitbox" to="." method="_on_inner_hitbox_area_entered"]
 [connection signal="body_entered" from="InnerHitbox" to="." method="_on_inner_hitbox_body_entered"]

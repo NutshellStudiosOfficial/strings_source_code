@@ -101,7 +101,12 @@ func change_sfx_volume(value: float) -> void:
 	if not AudioServer.is_bus_mute(bus_index):
 		AudioServer.set_bus_volume_db(bus_index, _sfx_streamer.volume_db)
  
- 
+func reset_sfx() -> void:
+	_sfx_streamer.stop()
+	_sfx_streamer.play()
+	_sfx_streamer_playback = _sfx_streamer.get_stream_playback() as AudioStreamPlaybackPolyphonic
+	_sfx_streamer.stream_paused = false
+
 func reset_sound() -> void:
 	_music_streamer.stop()
 	_sfx_streamer.stop()

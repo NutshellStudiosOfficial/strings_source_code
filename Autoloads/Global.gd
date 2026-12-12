@@ -57,6 +57,7 @@ func change_scene(path: String):
 		_load()
 
 func reload():
+	SoundManager.reset_sfx()
 	if get_tree().current_scene == null:
 		return
 	get_tree().reload_current_scene()

@@ -282,7 +282,7 @@ shape = SubResource("RectangleShape2D_i7hde")
 
 [node name="Goal" parent="." instance=ExtResource("6_ocnui")]
 position = Vector2(2531, -245)
-next_level = "uid://dkoj61qfnyibe"
+next_level = "uid://hgfx8q55fx6g"
 
 [node name="PlayerSpawn" parent="." instance=ExtResource("8_3xomp")]
 position = Vector2(-135, 11)
