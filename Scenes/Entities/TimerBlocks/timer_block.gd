@@ -5,6 +5,7 @@ class_name TimerBlock
 
 
 @export_range(0, 4.0, 1.0) var starting_time_offset := 0
+@export var mute := false
 @export var start_on := true
 @export var time_to_switch := 4.0
 @onready var sprite : AnimatedSprite2D = $Sprite2D
@@ -27,9 +28,9 @@ func _physics_process(delta):
 	timer -= delta
 	if timer < 0:
 		if activated:
-			deactivate()
+			deactivate(mute)
 		else:
-			activate()
+			activate(mute)
 		timer += time_to_switch
 
 func deactivate(no_sound := false):
