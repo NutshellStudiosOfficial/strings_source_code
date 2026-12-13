@@ -230,12 +230,15 @@ position = Vector2(192, 0)
 
 [node name="TimerBlock5" parent="TimerBlocks" instance=ExtResource("5_63qxl")]
 position = Vector2(576, -64)
+mute = true
 
 [node name="TimerBlock6" parent="TimerBlocks" instance=ExtResource("5_63qxl")]
 position = Vector2(704, -128)
+mute = true
 
 [node name="TimerBlock7" parent="TimerBlocks" instance=ExtResource("5_63qxl")]
 position = Vector2(960, -256)
+mute = true
 
 [node name="TimerBlock8" parent="TimerBlocks" instance=ExtResource("5_63qxl")]
 position = Vector2(832, -192)

@@ -19,6 +19,7 @@ func _ready():
 	Global.player.set_process_unhandled_input(false)
 	Global.player.set_physics_process(false)
 	await get_tree().create_timer(0.3).timeout
+	SoundManager.reset_sound()
 	Dialogic.start(\"final_message\")
 	await Dialogic.timeline_ended
 	Global.player.set_process_unhandled_input(true)
@@ -52,7 +53,7 @@ tile_set = ExtResource("5_n8i4c")
 
 [node name="FinalScript" type="Node" parent="."]
 script = SubResource("GDScript_n8i4c")
-next_level = "uid://dtkwt48hl5m56"
+next_level = "uid://2vxnhx5a8ofa"
 
 [node name="PlayerSpawn" parent="." instance=ExtResource("4_psfv7")]
 

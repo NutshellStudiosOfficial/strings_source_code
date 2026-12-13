@@ -357,6 +357,7 @@ loop = false
 speed = 128.0
 
 [node name="CameraBounds" type="Node2D" parent="."]
+visible = false
 
 [node name="CameraBounds" parent="CameraBounds" instance=ExtResource("4_0qdf2")]
 

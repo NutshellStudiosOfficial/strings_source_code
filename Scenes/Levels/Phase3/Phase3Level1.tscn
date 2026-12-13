@@ -16,19 +16,19 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_equpb"]
 resource_local_to_scene = true
-size = Vector2(976, 800)
+size = Vector2(952, 883)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4wdpu"]
 resource_local_to_scene = true
-size = Vector2(955, 1280)
+size = Vector2(955, 1265)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vr7ic"]
 resource_local_to_scene = true
-size = Vector2(980, 572)
+size = Vector2(980, 524)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1otkk"]
 resource_local_to_scene = true
-size = Vector2(954, 1167)
+size = Vector2(954, 1108)
 
 [sub_resource type="Curve2D" id="Curve2D_s8yqa"]
 _data = {
@@ -108,11 +108,12 @@ func on_body_exited(body):
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dneo0"]
-size = Vector2(1027, 375)
+size = Vector2(1027, 510)
 
 [node name="Phase3Level1" type="Node2D"]
 script = ExtResource("1_faqbo")
 player_phase = 3
+blue_blocks_on = false
 orange_blocks_on = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
@@ -134,24 +135,31 @@ tile_set = ExtResource("3_fg4mv")
 
 [node name="ColoredBlockBlue" parent="Coloredblocks" instance=ExtResource("4_x777h")]
 position = Vector2(609, -32)
+collision_layer = 0
 
 [node name="ColoredBlockBlue3" parent="Coloredblocks" instance=ExtResource("4_x777h")]
 position = Vector2(416, -96)
+collision_layer = 0
 
 [node name="ColoredBlockBlue7" parent="Coloredblocks" instance=ExtResource("4_x777h")]
 position = Vector2(544, -96)
+collision_layer = 0
 
 [node name="ColoredBlockBlue5" parent="Coloredblocks" instance=ExtResource("4_x777h")]
 position = Vector2(480, -1888)
+collision_layer = 0
 
 [node name="ColoredBlockBlue6" parent="Coloredblocks" instance=ExtResource("4_x777h")]
 position = Vector2(544, -1888)
+collision_layer = 0
 
 [node name="ColoredBlockBlue4" parent="Coloredblocks" instance=ExtResource("4_x777h")]
 position = Vector2(480, -96)
+collision_layer = 0
 
 [node name="ColoredBlockBlue2" parent="Coloredblocks" instance=ExtResource("4_x777h")]
 position = Vector2(609, 32)
+collision_layer = 0
 
 [node name="ColoredBlockOrange" parent="Coloredblocks" instance=ExtResource("5_va6y7")]
 position = Vector2(-96, -672)
@@ -181,11 +189,12 @@ position = Vector2(96, -864)
 position = Vector2(736, -2336)
 
 [node name="CameraBoundries" type="Node2D" parent="."]
+visible = false
 
 [node name="CameraBounds" parent="CameraBoundries" instance=ExtResource("8_s55ni")]
 
 [node name="CollisionShape2D" parent="CameraBoundries/CameraBounds" index="0"]
-position = Vector2(296, -304)
+position = Vector2(284, -351.5)
 shape = SubResource("RectangleShape2D_equpb")
 
 [node name="UpBounds" parent="CameraBoundries" instance=ExtResource("8_s55ni")]
@@ -193,14 +202,14 @@ position = Vector2(19, -795)
 offset = Vector2(0, -160)
 
 [node name="CollisionShape2D" parent="CameraBoundries/UpBounds" index="0"]
-position = Vector2(265.5, -485)
+position = Vector2(265.5, -481.5)
 shape = SubResource("RectangleShape2D_4wdpu")
 
 [node name="CameraBounds3" parent="CameraBoundries" instance=ExtResource("8_s55ni")]
 position = Vector2(-182, -2418)
 
 [node name="CollisionShape2D" parent="CameraBoundries/CameraBounds3" index="0"]
-position = Vector2(480, 276)
+position = Vector2(480, 252)
 shape = SubResource("RectangleShape2D_vr7ic")
 
 [node name="DownBounds" parent="CameraBoundries" instance=ExtResource("8_s55ni")]
@@ -208,7 +217,7 @@ position = Vector2(568, -988)
 offset = Vector2(0, 160)
 
 [node name="CollisionShape2D" parent="CameraBoundries/DownBounds" index="0"]
-position = Vector2(-284, -348.5)
+position = Vector2(-284, -319)
 shape = SubResource("RectangleShape2D_1otkk")
 
 [node name="PlayerSpawn" parent="." instance=ExtResource("9_2enxq")]
@@ -332,6 +341,7 @@ start_on = false
 time_to_switch = 1.0
 
 [node name="Triggers" type="Node2D" parent="."]
+visible = false
 
 [node name="ChangeBounds" type="Node2D" parent="Triggers" node_paths=PackedStringArray("up_bounds", "down_bounds", "audible_timer_block")]
 script = SubResource("GDScript_1otkk")
@@ -346,7 +356,7 @@ collision_mask = 8
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/ChangeBounds/Area2D"]
-position = Vector2(11.5, -115.5)
+position = Vector2(11.5, -48)
 shape = SubResource("RectangleShape2D_dneo0")
 
 [node name="Goal" parent="." instance=ExtResource("13_riynl")]

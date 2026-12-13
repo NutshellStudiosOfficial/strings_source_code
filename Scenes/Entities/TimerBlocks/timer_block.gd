@@ -4,7 +4,7 @@ extends StaticBody2D
 class_name TimerBlock
 
 
-@export_range(0, 4.0, 1.0) var starting_time_offset := 0
+@export_range(0, 5.0, 1.0) var starting_time_offset := 0
 @export var mute := false
 @export var start_on := true
 @export var time_to_switch := 4.0
