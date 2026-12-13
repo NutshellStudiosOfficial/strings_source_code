@@ -2,6 +2,9 @@ extends Node
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
+const FINAL_LEVEL = "res://Scenes/Levels/Phase3/Final.tscn"
+const ENDING_FILE_PATH = "res://Scenes/Levels/Phase3/Ending.tscn"
+
 var PlayerPhase1 = preload("res://Scenes/Player/PlayerPhase1.tscn")
 var PlayerPhase2 = preload("res://Scenes/Player/PlayerPhase2.tscn")
 var PlayerPhase3 = preload("res://Scenes/Player/PlayerPhase3.tscn")
@@ -44,7 +47,10 @@ func _load():
 
 func change_scene(path: String):
 	if path == "" and next_level != null:
-		get_tree().change_scene_to_file(next_level)
+		if get_tree().current_scene.scene_file_path == FINAL_LEVEL:
+			get_tree().change_scene_to_file(ENDING_FILE_PATH)
+		else:
+			get_tree().change_scene_to_file(next_level)
 		while get_tree().current_scene == null:
 			await get_tree().process_frame
 		_load()

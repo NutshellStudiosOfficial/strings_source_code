@@ -1,10 +1,10 @@
-[gd_scene load_steps=8 format=4 uid="uid://8fl7dc068jwx"]
+[gd_scene load_steps=8 format=4 uid="uid://b70j32nnjwm66"]
 
 [ext_resource type="Script" uid="uid://rkcddj80fsck" path="res://Scenes/Levels/Level.gd" id="1_ux5bq"]
-[ext_resource type="SpriteFrames" uid="uid://0630be0hibwa" path="res://Resources/bg_animation_phase_3.tres" id="2_n8i4c"]
+[ext_resource type="SpriteFrames" uid="uid://8mcttt2ksbrr" path="res://Resources/bg_animation_phase_3.tres" id="2_n8i4c"]
 [ext_resource type="PackedScene" uid="uid://b4mt2751wdxnq" path="res://Scenes/Levels/PlayerSpawn.tscn" id="4_psfv7"]
 [ext_resource type="PackedScene" uid="uid://cgbdwnxbc7a8p" path="res://Scenes/Levels/CameraBounds.tscn" id="5_isnev"]
-[ext_resource type="TileSet" uid="uid://bttyfsgxvf1dq" path="res://Scenes/Levels/Phase3/phase3_tileset.tres" id="5_n8i4c"]
+[ext_resource type="TileSet" uid="uid://0q6rj4b68ysx" path="res://Scenes/Levels/Phase3/phase3_tileset.tres" id="5_n8i4c"]
 
 [sub_resource type="GDScript" id="GDScript_n8i4c"]
 resource_name = "switch_to_last_message"
