@@ -487,7 +487,7 @@ one_shot = true
 
 [node name="Goal" parent="." instance=ExtResource("10_4t1cg")]
 position = Vector2(1, -6500)
-next_level = "uid://hgfx8q55fx6g"
+next_level = "uid://cvrojxbsr2b2"
 
 [editable path="CameraBounds/CameraBounds"]
 [editable path="CameraBounds/CameraBounds2"]

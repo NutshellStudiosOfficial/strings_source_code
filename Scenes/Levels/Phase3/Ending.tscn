@@ -1,6 +1,61 @@
-[gd_scene load_steps=2 format=3 uid="uid://dtkwt48hl5m56"]
+[gd_scene load_steps=8 format=3 uid="uid://2vxnhx5a8ofa"]
 
 [ext_resource type="Script" uid="uid://dwfvswmubfoxs" path="res://Scenes/Levels/Phase3/ending.gd" id="1_7co22"]
+[ext_resource type="Texture2D" uid="uid://xrjfi0t4wi1" path="res://assets/sprites/misc/logo.png" id="2_pmobu"]
+[ext_resource type="LabelSettings" uid="uid://us487bmyjtae" path="res://Resources/heading_1.tres" id="3_old5w"]
+[ext_resource type="LabelSettings" uid="uid://b4qsdr43p0rxc" path="res://Scenes/Levels/Phase3/heading_3.tres" id="4_52hkq"]
+
+[sub_resource type="Animation" id="Animation_old5w"]
+resource_name = "credits"
+length = 32.0
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/CreditsSequence:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 30),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 540), Vector2(0, -960)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(32),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"change_scene"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_52hkq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/CreditsSequence:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 580)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ujmlv"]
+_data = {
+&"RESET": SubResource("Animation_52hkq"),
+&"credits": SubResource("Animation_old5w")
+}
 
 [node name="Ending" type="Node2D"]
 script = ExtResource("1_7co22")
@@ -15,3 +70,95 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="CreditsSequence" type="VBoxContainer" parent="CanvasLayer"]
+custom_minimum_size = Vector2(960, 540)
+offset_top = 580.0
+offset_right = 960.0
+offset_bottom = 1533.0004
+theme_override_constants/separation = 30
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/CreditsSequence"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_pmobu")
+
+[node name="Title" type="Label" parent="CanvasLayer/CreditsSequence"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Made by Awesomesoft"
+label_settings = ExtResource("3_old5w")
+
+[node name="PeanutHead" type="Label" parent="CanvasLayer/CreditsSequence"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Peanut Head (Team Leader, Lead Game Designer, Lead Artist, Story Writer, Programmer)"
+label_settings = ExtResource("4_52hkq")
+autowrap_mode = 2
+
+[node name="GorgeExpress" type="Label" parent="CanvasLayer/CreditsSequence"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Gorge Express (Lead Programmer, Game Designer)"
+label_settings = ExtResource("4_52hkq")
+autowrap_mode = 2
+
+[node name="Red" type="Label" parent="CanvasLayer/CreditsSequence"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Red (Music Composer)"
+label_settings = ExtResource("4_52hkq")
+autowrap_mode = 2
+
+[node name="PizzaRollz" type="Label" parent="CanvasLayer/CreditsSequence"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Pizza Rollz (Artist)"
+label_settings = ExtResource("4_52hkq")
+autowrap_mode = 2
+
+[node name="Elpachu" type="Label" parent="CanvasLayer/CreditsSequence"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Elpachu (Sound Designer)"
+label_settings = ExtResource("4_52hkq")
+autowrap_mode = 2
+
+[node name="Szfxixi" type="Label" parent="CanvasLayer/CreditsSequence"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "SzFxixi (Programmer)"
+label_settings = ExtResource("4_52hkq")
+autowrap_mode = 2
+
+[node name="Padding" type="Control" parent="CanvasLayer/CreditsSequence"]
+layout_mode = 2
+
+[node name="DialogicCredit" type="Label" parent="CanvasLayer/CreditsSequence"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Thanks to the Dialogic plugin for the dialogue system. Learn more about Dialogic on their official website: dialogic.pro"
+label_settings = ExtResource("4_52hkq")
+autowrap_mode = 2
+
+[node name="Padding2" type="Control" parent="CanvasLayer/CreditsSequence"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/CreditsSequence"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Thank you for playing!"
+label_settings = ExtResource("3_old5w")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ujmlv")
+}

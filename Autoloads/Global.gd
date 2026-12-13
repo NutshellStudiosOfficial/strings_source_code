@@ -46,6 +46,7 @@ func _load():
 		scene.setup(player)
 
 func change_scene(path: String):
+	SoundManager.reset_sfx()
 	if path == "" and next_level != null:
 		if get_tree().current_scene.scene_file_path == FINAL_LEVEL:
 			get_tree().change_scene_to_file(ENDING_FILE_PATH)

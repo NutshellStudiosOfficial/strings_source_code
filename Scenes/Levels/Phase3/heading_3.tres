@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://b4qsdr43p0rxc"]
+
+[ext_resource type="FontFile" uid="uid://cvldaqoevgte1" path="res://Resources/Jersey10-Regular.ttf" id="1_q5bdc"]
+
+[resource]
+font = ExtResource("1_q5bdc")
+font_size = 24
