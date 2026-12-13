@@ -73,7 +73,11 @@ func remove_camera_bounds(key: Variant):
 	
 func fade_in(is_white = false, died = false, given_next_level = null):
 	if died:
-		animation_player.play("fade_in_died")	
+		if given_next_level == null:
+			animation_player.play("fade_in_died")
+		else:
+			next_level = given_next_level
+			animation_player.play("fade_in_next_level")
 	else:
 		print(is_white)
 		if is_white and given_next_level != null:

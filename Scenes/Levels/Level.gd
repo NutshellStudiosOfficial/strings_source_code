@@ -12,7 +12,7 @@ class_name Level
 		handle_blue_blocks(value)
 		
 @export var orange_blocks_on := true:
-	set(value):
+	set(value): 
 		if orange_blocks_on == value:
 			return
 		orange_blocks_on = value
@@ -20,6 +20,8 @@ class_name Level
 		
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
 	if player_phase == 1:
 		SoundManager.play_music(SoundManager.MUSIC_PHASE_1)
 	elif player_phase == 2:
