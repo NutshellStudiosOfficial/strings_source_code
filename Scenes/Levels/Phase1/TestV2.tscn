@@ -203,7 +203,7 @@ size = Vector2(960, 577)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x5l5s"]
 resource_local_to_scene = true
-size = Vector2(819, 702)
+size = Vector2(819, 640)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vy7kb"]
 resource_local_to_scene = true
@@ -253,6 +253,10 @@ collision_layer = 0
 
 [node name="ColoredBlockOrange4" parent="ColoredBlocks" instance=ExtResource("5_4quvp")]
 position = Vector2(1120, -1120)
+collision_layer = 0
+
+[node name="ColoredBlockOrange5" parent="ColoredBlocks" instance=ExtResource("5_4quvp")]
+position = Vector2(1056, -1120)
 collision_layer = 0
 
 [node name="SwitchBlockOrange" parent="ColoredBlocks" instance=ExtResource("5_x5l5s")]
@@ -311,6 +315,7 @@ position = Vector2(1179, -1502)
 [node name="Saws" type="Node2D" parent="."]
 
 [node name="Path2D" type="Path2D" parent="Saws"]
+position = Vector2(11, -104)
 curve = SubResource("Curve2D_x5l5s")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Saws/Path2D"]
@@ -363,7 +368,7 @@ shape = SubResource("RectangleShape2D_4quvp")
 offset = Vector2(0, -160)
 
 [node name="CollisionShape2D" parent="CameraBounds/CameraBounds2" index="0"]
-position = Vector2(-2.5, -607)
+position = Vector2(-2.5, -576)
 shape = SubResource("RectangleShape2D_x5l5s")
 
 [node name="CameraBounds3" parent="CameraBounds" instance=ExtResource("4_0qdf2")]
@@ -382,6 +387,7 @@ shape = SubResource("RectangleShape2D_co2wi")
 
 [node name="Goal" parent="." instance=ExtResource("10_co2wi")]
 position = Vector2(8, -1336)
+next_level = "uid://dpbeljvtoxcfa"
 
 [editable path="CameraBounds/CameraBounds"]
 [editable path="CameraBounds/CameraBounds2"]

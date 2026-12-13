@@ -75,7 +75,9 @@ func fade_in(is_white = false, died = false, given_next_level = null):
 	if died:
 		animation_player.play("fade_in_died")	
 	else:
-		if is_white:
+		print(is_white)
+		if is_white and given_next_level != null:
+			next_level = given_next_level
 			animation_player.play("fade_in_white")
 		else:
 			if given_next_level != null:

@@ -48,7 +48,7 @@ var _music: Dictionary = {
 	"main_theme" = preload("res://assets/music/title_theme.wav"),
 	"phase_1" = preload("res://assets/music/phase_1.wav"),
 	"phase_2" = preload("res://assets/music/phase_2.wav"),
-	"phase_3" = preload("res://assets/music/phase_2.wav"),
+	"phase_3" = preload("res://assets/music/phase_3.wav"),
 	"bad_ending" = preload("res://assets/music/bad_ending.wav")
 }
  
